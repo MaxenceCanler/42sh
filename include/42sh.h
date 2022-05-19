@@ -5,8 +5,8 @@
 ** minishell2.h for 42sh
 */
 
-#ifndef _MINISHELL2_H_
-    #define _MINISHELL2_H_
+#ifndef _42SH_H_
+    #define _42SH_H_
 
     #include "../lib/my/includes/my.h"
     #include "./macro.h"
@@ -23,7 +23,7 @@
     #include <stdio.h>
 
 // src/
-// functions/
+// built-in/
 // env_tools.c
 char *assemble_line(char *var_name, char *new_value);
 void replace_env(mysh_t *mysh, char **new_env);
@@ -61,7 +61,7 @@ int get_myac(char *buffer);
 char **get_myav(char *input, int myac);
 
 // history/
-// history.c
+// manage_history.c
 char *get_history_path(mysh_t *mysh);
 char *get_history(mysh_t *mysh);
 void read_history(int fd, char *(*buffer), unsigned int size_file);
@@ -80,6 +80,12 @@ int do_pipe(mysh_t *mysh, int fd[], char *buffer, int pos);
 // reset_pipe.c
 int reset_pipe(int fd[], pid_t pid, int pos);
 
+// prompt/
+// manage_prompt.c
+void display_prompt(char *user, char *hostname, char *short_loc, int result);
+char *get_loc(mysh_t *mysh);
+void manage_prompt(mysh_t *mysh);
+
 // redirects/
 // check_left_redirect_arg.c
 int check_lr_next_next_index(mysh_t *mysh, int index);
@@ -89,6 +95,11 @@ int check_lr_index(mysh_t *mysh);
 int check_rr_next_next_index(mysh_t *mysh, int index);
 int check_rr_next_index(mysh_t *mysh, int index);
 int check_rr_index(mysh_t *mysh);
+// manage_redirect.c
+int left_redirect(mysh_t *mysh, int index);
+int right_redirect(mysh_t *mysh, int index);
+int check_left_redirect(mysh_t *mysh, char *tmp);
+int check_right_redirect(mysh_t *mysh, char *tmp);
 // redirect_std.c
 int redirect_input(mysh_t *mysh, char *filepath);
 int redirect_output(mysh_t *mysh, char *filepath, bool append);
@@ -119,15 +130,6 @@ int rm_double_quotes(char **tab);
 int get_arg(char *tmp, mysh_t *mysh);
 int get_commands(char *buffer, t_ul buff_size, mysh_t *mysh);
 int setup_commands(mysh_t *mysh);
-// manage_prompt.c
-void display_prompt(char *user, char *hostname, char *short_loc, int result);
-char *get_loc(mysh_t *mysh);
-void manage_prompt(mysh_t *mysh);
-// manage_redirect.c
-int left_redirect(mysh_t *mysh, int index);
-int right_redirect(mysh_t *mysh, int index);
-int check_left_redirect(mysh_t *mysh, char *tmp);
-int check_right_redirect(mysh_t *mysh, char *tmp);
 // manage_semicolon.c
 int setup_semicolon(mysh_t *mysh, char *buffer);
 int do_semicolon(mysh_t *mysh, char *buffer, int *act_nb_semicolon);
@@ -143,4 +145,4 @@ bool is_exec(char *str);
 char *get_env_path(mysh_t *mysh);
 void get_path(mysh_t *mysh);
 
-#endif // !_MINISHELL2_H_
+#endif // !_42SH_H_

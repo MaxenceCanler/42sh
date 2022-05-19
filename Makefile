@@ -5,8 +5,8 @@
 ## Makefile for 42sh
 ##
 
-FUNCTIONS_DIR	=	functions/
-FUNCTIONS_FILES	=	env_tools.c		\
+BUILTIN_DIR		=	built-in/
+BUILTIN_FILES	=	env_tools.c		\
 					get_env.c		\
 					my_cd.c			\
 					my_env.c		\
@@ -14,10 +14,10 @@ FUNCTIONS_FILES	=	env_tools.c		\
 					my_pwd.c		\
 					my_setenv.c		\
 					my_unsetenv.c
-FUNCTIONS		=	$(addprefix $(FUNCTIONS_DIR), $(FUNCTIONS_FILES))
+BUILTIN			=	$(addprefix $(BUILTIN_DIR), $(BUILTIN_FILES))
 
 HISTORY_DIR		=	history/
-HISTORY_FILES	=	history.c
+HISTORY_FILES	=	manage_history.c
 HISTORY			=	$(addprefix $(HISTORY_DIR), $(HISTORY_FILES))
 
 PIPES_DIR		=	pipes/
@@ -25,6 +25,10 @@ PIPES_FILES		=	manage_pipe_arg.c		\
 					manage_pipe.c			\
 					reset_pipe.c
 PIPES			=	$(addprefix $(PIPES_DIR), $(PIPES_FILES))
+
+PROMPT_DIR		=	prompt/
+PROMPT_FILES	=	manage_prompt.c
+PROMPT			=	$(addprefix $(PROMPT_DIR), $(PROMPT_FILES))
 
 GET_ARG_DIR		=	get_arg/
 GET_ARG_FILES	=	clean_buffer.c		\
@@ -35,14 +39,16 @@ GET_ARG			=	$(addprefix $(GET_ARG_DIR), $(GET_ARG_FILES))
 REDIRECTS_DIR	=	redirects/
 REDIRECTS_FILES	=	check_left_redirect_arg.c	\
 					check_right_redirect_arg.c	\
+					manage_redirect.c			\
 					redirect_std.c				\
 					reset_redir.c
 REDIRECTS		=	$(addprefix $(REDIRECTS_DIR), $(REDIRECTS_FILES))
 
 SRCS_DIR	=	src/
-SRCS_FILES	=	$(FUNCTIONS)				\
+SRCS_FILES	=	$(BUILTIN)				\
 				$(HISTORY)					\
 				$(PIPES)					\
+				$(PROMPT)					\
 				$(GET_ARG)					\
 				$(REDIRECTS)				\
 				check_input_2.c				\
@@ -51,8 +57,6 @@ SRCS_FILES	=	$(FUNCTIONS)				\
 				exec_functions.c			\
 				main.c						\
 				manage_input.c				\
-				manage_prompt.c				\
-				manage_redirect.c			\
 				manage_semicolon.c			\
 				manage_struct.c				\
 				parse_input.c				\

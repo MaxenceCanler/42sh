@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** 42sh
 ** File description:
-** history.c for 42sh
+** manage_history.c for 42sh
 */
 
 #include "42sh.h"
