@@ -49,7 +49,6 @@ int right_redirect(mysh_t *mysh, int index)
 
 int check_left_redirect(mysh_t *mysh, char *tmp)
 {
-    mysh->result = 0;
     if (my_str_have(tmp, "<")) {
         if (check_lr_index(mysh) == 84) {
             (tmp) ? free(tmp) : 0;
@@ -63,7 +62,6 @@ int check_left_redirect(mysh_t *mysh, char *tmp)
 
 int check_right_redirect(mysh_t *mysh, char *tmp)
 {
-    mysh->result = 0;
     if (my_str_have(tmp, ">")) {
         if (check_rr_index(mysh) == 84) {
             (tmp) ? free(tmp) : 0;

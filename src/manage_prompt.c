@@ -7,9 +7,9 @@
 
 #include "42sh.h"
 
-void display_prompt(char *user, char *hostname, char *short_loc, char *result)
+void display_prompt(char *user, char *hostname, char *short_loc, int result)
 {
-    if (!my_strcmp(result, "0"))
+    if (result == 0)
         my_printf("[%s@%s %s]€ ", user, hostname, short_loc, result);
     else
         my_printf("[%s@%s %s]%i € ", user, hostname, short_loc, result);
@@ -40,12 +40,10 @@ void manage_prompt(mysh_t *mysh)
 {
     char *user = get_env("USER", mysh->myenv);
     char *hostname = get_env("HOSTNAME", mysh->myenv);
-    char *result = my_int_to_str(mysh->result);
     char *short_loc = get_loc(mysh);
-    display_prompt(user, hostname, short_loc, result);
+    display_prompt(user, hostname, short_loc, mysh->result);
 
     (user) ? free(user) : 0;
     (hostname) ? free(hostname) : 0;
     (short_loc) ? free(short_loc) : 0;
-    (result) ? free(result) : 0;
 }

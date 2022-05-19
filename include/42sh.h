@@ -120,7 +120,7 @@ int get_arg(char *tmp, mysh_t *mysh);
 int get_commands(char *buffer, t_ul buff_size, mysh_t *mysh);
 int setup_commands(mysh_t *mysh);
 // manage_prompt.c
-void display_prompt(char *user, char *hostname, char *short_loc, char *result);
+void display_prompt(char *user, char *hostname, char *short_loc, int result);
 char *get_loc(mysh_t *mysh);
 void manage_prompt(mysh_t *mysh);
 // manage_redirect.c
