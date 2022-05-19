@@ -1,0 +1,26 @@
+/*
+** EPITECH PROJECT, 2021
+** 42sh
+** File description:
+** struct.h for 42sh
+*/
+
+#ifndef _STRUCT_H_
+    #define _STRUCT_H_
+
+    #include <stdbool.h>
+
+typedef struct mysh_s {
+    int myac;
+    char **myav;
+    char **myenv;
+    int result;
+    bool input;
+    int fd_in;
+    int save_stdin;
+    bool output;
+    int fd_out;
+    int save_stdout;
+} mysh_t;
+
+#endif // !_STRUCT_H_

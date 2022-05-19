@@ -1,0 +1,114 @@
+##
+## EPITECH PROJECT, 2022
+## 42sh
+## File description:
+## Makefile for 42sh
+##
+
+FUNCTIONS_DIR	=	functions/
+FUNCTIONS_FILES	=	env_tools.c		\
+					get_env.c		\
+					my_cd.c			\
+					my_env.c		\
+					my_exit.c		\
+					my_pwd.c		\
+					my_setenv.c		\
+					my_unsetenv.c
+FUNCTIONS		=	$(addprefix $(FUNCTIONS_DIR), $(FUNCTIONS_FILES))
+
+HISTORY_DIR		=	history/
+HISTORY_FILES	=	history.c
+HISTORY			=	$(addprefix $(HISTORY_DIR), $(HISTORY_FILES))
+
+PIPES_DIR		=	pipes/
+PIPES_FILES		=	manage_pipe_arg.c		\
+					manage_pipe.c			\
+					reset_pipe.c
+PIPES			=	$(addprefix $(PIPES_DIR), $(PIPES_FILES))
+
+GET_ARG_DIR		=	get_arg/
+GET_ARG_FILES	=	clean_buffer.c		\
+					get_myac.c			\
+					get_myav.c
+GET_ARG			=	$(addprefix $(GET_ARG_DIR), $(GET_ARG_FILES))
+
+REDIRECTS_DIR	=	redirects/
+REDIRECTS_FILES	=	check_left_redirect_arg.c	\
+					check_right_redirect_arg.c	\
+					redirect_std.c				\
+					reset_redir.c
+REDIRECTS		=	$(addprefix $(REDIRECTS_DIR), $(REDIRECTS_FILES))
+
+SRCS_DIR	=	src/
+SRCS_FILES	=	$(FUNCTIONS)				\
+				$(HISTORY)					\
+				$(PIPES)					\
+				$(GET_ARG)					\
+				$(REDIRECTS)				\
+				check_input_2.c				\
+				check_input.c				\
+				exec_bin.c					\
+				exec_functions.c			\
+				main.c						\
+				manage_input.c				\
+				manage_prompt.c				\
+				manage_redirect.c			\
+				manage_semicolon.c			\
+				manage_struct.c				\
+				parse_input.c				\
+				path_management.c
+SRCS		=	$(addprefix $(SRCS_DIR), $(SRCS_FILES))
+
+OBJS	=	$(SRCS:.c=.o)
+
+NAME	=	42sh
+
+LIB_LOCATION	=	./lib/my
+
+INCLUDE_LOCATON	=	./include
+
+LIB_FLAGS	=	-L$(LIB_LOCATION) -lmy
+
+DEBUG_FLAGS	=	-Wall -Wextra -g
+
+CFLAGS	=	-I$(INCLUDE_LOCATON)
+
+all:	make_lib $(NAME)
+
+$(NAME):	$(OBJS)
+			gcc -o $(NAME) $(OBJS) $(CFLAGS) $(LIB_FLAGS)
+
+debug:	make_lib
+		gcc -o $(NAME) $(SRCS) $(CFLAGS) $(LIB_FLAGS) $(DEBUG_FLAGS)
+
+undo:	undo_lib fclean
+
+make_lib:
+			make -C $(LIB_LOCATION)
+
+make_lib_debug:
+				make debug -C $(LIB_LOCATION)
+
+undo_lib:
+			make undo -C $(LIB_LOCATION)
+
+run:
+		clear &&	\
+		make debug &&	\
+		valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
+
+mr_clean:
+			find . -type f -name "#*#" -delete -print
+			find . -type f -name "*~" -delete -print
+			find . -type f -name "*.tmp" -delete -print
+			find . -type f -name "vgcore.*" -delete -print
+
+clean:
+		rm -f $(OBJS)
+
+fclean:	clean
+		rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
