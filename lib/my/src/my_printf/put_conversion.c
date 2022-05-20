@@ -5,7 +5,7 @@
 ** put_conversion.c for my_printf
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 static void mod_s_up_sub(char c)
 {

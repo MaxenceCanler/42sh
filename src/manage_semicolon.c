@@ -15,7 +15,7 @@ int setup_semicolon(mysh_t *mysh, char *buffer)
 
     if ((tmp = clean_op(buffer, ';')) == NULL)
         return ERROR_CODE;
-    nb_semicolon = my_count_char(tmp, ';');
+    nb_semicolon = my_count_char(tmp, 59);
     for (int i = 0; i <= nb_semicolon; i++, act_nb_semicolon++) {
         if (do_semicolon(mysh, tmp, &act_nb_semicolon) == 1) {
             (tmp) ? free(tmp) : 0;

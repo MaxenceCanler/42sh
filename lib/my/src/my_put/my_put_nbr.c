@@ -5,7 +5,7 @@
 ** my_put_nbr.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 static int exception(int nb)
 {

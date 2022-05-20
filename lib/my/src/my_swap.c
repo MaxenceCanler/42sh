@@ -5,7 +5,7 @@
 ** my_swap.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 void my_swap(int *a, int *b)
 {

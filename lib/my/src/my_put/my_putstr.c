@@ -5,7 +5,7 @@
 ** my_putstr.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 void my_putstr(char const *str)
 {

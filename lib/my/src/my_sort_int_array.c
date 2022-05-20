@@ -5,7 +5,7 @@
 ** my_sort_int_array.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 static void my_sort_int_array_sub(int *array, int j)
 {

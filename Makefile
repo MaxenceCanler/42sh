@@ -45,7 +45,7 @@ REDIRECTS_FILES	=	check_left_redirect_arg.c	\
 REDIRECTS		=	$(addprefix $(REDIRECTS_DIR), $(REDIRECTS_FILES))
 
 SRCS_DIR	=	src/
-SRCS_FILES	=	$(BUILTIN)				\
+SRCS_FILES	=	$(BUILTIN)					\
 				$(HISTORY)					\
 				$(PIPES)					\
 				$(PROMPT)					\
@@ -69,13 +69,13 @@ NAME	=	42sh
 
 LIB_LOCATION	=	./lib/my
 
-INCLUDE_LOCATON	=	./include
+INCLUDE_LOCATON	=	./includes
 
 LIB_FLAGS	=	-L$(LIB_LOCATION) -lmy
 
 DEBUG_FLAGS	=	-Wall -Wextra -g
 
-CFLAGS	=	-I$(INCLUDE_LOCATON)
+CFLAGS	=	-I $(INCLUDE_LOCATON) -I $(LIB_LOCATION)/includes
 
 all:	make_lib $(NAME)
 

@@ -5,7 +5,7 @@
 ** my_char_isnum.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 int my_char_isnum(char c)
 {

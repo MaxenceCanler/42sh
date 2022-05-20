@@ -5,7 +5,7 @@
 ** my_compute_square_root.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_compute_square_root(int nb)
 {

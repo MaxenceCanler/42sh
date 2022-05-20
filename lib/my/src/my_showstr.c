@@ -5,7 +5,7 @@
 ** my_showstr.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_showstr(char const *str)
 {

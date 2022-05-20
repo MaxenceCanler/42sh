@@ -9,10 +9,23 @@
 
 void display_prompt(char *user, char *hostname, char *short_loc, int result)
 {
-    if (result == 0)
-        my_printf("[%s@%s %s]€ ", user, hostname, short_loc, result);
-    else
-        my_printf("[%s@%s %s]%i € ", user, hostname, short_loc, result);
+    colorize(2, BOLD, TXT_BLUE);
+    my_printf("%s@%s", user, hostname);
+    reset_colorize();
+    colorize(1, BOLD);
+    my_putchar(':');
+    reset_colorize();
+    colorize(2, BOLD, TXT_MAGENTA);
+    my_printf("%s", short_loc);
+    reset_colorize();
+    if (result != 0) {
+        colorize(2, BOLD, TXT_RED);
+        my_printf(" %i", result);
+        reset_colorize();
+    }
+    colorize(1, BOLD);
+    my_putstr("$ ");
+    reset_colorize();
 }
 
 char *get_loc(mysh_t *mysh)

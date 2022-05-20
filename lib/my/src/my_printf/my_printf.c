@@ -5,7 +5,7 @@
 ** my_printf.c for my_printf
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 int my_printf(char const *str, ...)
 {

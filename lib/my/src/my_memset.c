@@ -5,7 +5,7 @@
 ** my_memset.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 char *my_memset(char *str, char character, unsigned int size)
 {

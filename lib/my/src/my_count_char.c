@@ -5,7 +5,7 @@
 ** my_count_char.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_count_char(char *str, char to_find)
 {

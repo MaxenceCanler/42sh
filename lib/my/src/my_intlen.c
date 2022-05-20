@@ -5,7 +5,7 @@
 ** my_intlen.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_intlen(int nb)
 {

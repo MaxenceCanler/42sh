@@ -19,8 +19,10 @@ int main(int ac, char **av, char **env)
     } else {
         if ((mysh = malloc(sizeof(mysh_t))) == NULL)
             return ERROR_CODE;
-        if (init_struct(mysh, env))
+        if (init_struct(mysh, env)) {
+            free(mysh);
             return ERROR_CODE;
+        }
     }
     setup_commands(mysh);
     return free_struct(mysh);

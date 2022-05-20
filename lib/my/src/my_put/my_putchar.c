@@ -5,7 +5,7 @@
 ** my_putchar.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 void my_putchar(char c)
 {

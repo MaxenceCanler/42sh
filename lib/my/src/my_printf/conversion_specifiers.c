@@ -5,7 +5,7 @@
 ** conversion_specifiers.c for my_printf
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 static int convert_sub_sub(char aftermod, va_list list)
 {

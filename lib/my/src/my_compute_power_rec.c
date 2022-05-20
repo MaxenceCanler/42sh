@@ -5,7 +5,7 @@
 ** my_compute_power_rec.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_compute_power_rec(int nb, int p)
 {

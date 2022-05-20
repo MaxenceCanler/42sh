@@ -8,8 +8,9 @@
 #ifndef _MY_H_
     #define _MY_H_
 
-    #include "./my_macro.h"
-    #include "./my_typedef.h"
+    #include "color.h"
+    #include "my_macro.h"
+    #include "my_typedef.h"
 
     #include <stdarg.h>
     #include <stdlib.h>

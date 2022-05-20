@@ -5,7 +5,7 @@
 ** my_int_to_str.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 static char *case_zero(char *str, int i)
 {

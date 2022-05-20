@@ -5,7 +5,7 @@
 ** my_error_return.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_error_return(char const *msg)
 {

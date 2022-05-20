@@ -5,7 +5,7 @@
 ** my_showmem.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_showmem(char const *str, int size)
 {

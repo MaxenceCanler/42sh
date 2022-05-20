@@ -5,7 +5,7 @@
 ** my_getnbr.c for LIBMY
 */
 
-#include "../includes/my.h"
+#include "my.h"
 
 int my_getnbr(char const *str)
 {

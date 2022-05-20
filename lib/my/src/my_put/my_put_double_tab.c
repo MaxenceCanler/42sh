@@ -5,7 +5,7 @@
 ** my_put_double_tab.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 void my_put_double_tab(char **tab)
 {

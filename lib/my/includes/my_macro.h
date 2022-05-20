@@ -8,8 +8,8 @@
 #ifndef _MY_MACRO_H_
     #define _MY_MACRO_H_
 
-    #define ERROR_CODE 84
     #define SUCCESS_CODE 0
+    #define ERROR_CODE 84
 
     #define FAIL_MALLOC "error: malloc failed\n"
 

@@ -5,7 +5,7 @@
 ** my_put_int_arr.c for LIBMY
 */
 
-#include "../../includes/my.h"
+#include "my.h"
 
 void my_put_int_arr(int *arr, int size)
 {
