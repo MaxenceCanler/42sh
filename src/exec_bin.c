@@ -7,26 +7,47 @@
 
 #include "42sh.h"
 
+// /bin/ls should be /bin/ls: Permission denied.
+// int error_bin_access(char *location)
+// {
+//     // if (access(location, R_OK) == 0) {
+//     //     my_putstr(location);
+//     //     return my_error_return(": Command not found.\n");
+//     // }
+//     // if (access(location, R_OK) == -1) {
+//     //     my_putstr_error(location);
+//     //     return my_error_return(NO_PERMISSION);
+//     // }
+//     return 0;
+// }
+
 void exec_bin_error(mysh_t *mysh, char *exe)
 {
     mysh->result = ERROR_CODE;
-    my_putstr(exe);
-    my_putstr(": Command not found.\n");
+    // if (error_bin_access(exe) == 0) {
+        my_putstr(exe);
+        my_putstr(": Command not found.\n");
+    // }
     free(exe);
     exit(mysh->result);
 }
 
-void exec_bin(mysh_t *mysh)
+int exec_bin(mysh_t *mysh)
 {
     char *exe = my_strdup(mysh->myav[0]);
 
     mysh->result = SUCCESS_CODE;
-    get_path(mysh);
+    if (get_path(mysh) == 84) {
+        exec_bin_error(mysh, exe);
+        free(exe);
+        return 84;
+    }
     if (access(mysh->myav[0], F_OK))
         exec_bin_error(mysh, exe);
     if (execve(mysh->myav[0], mysh->myav, mysh->myenv))
         exec_bin_error(mysh, exe);
     free(exe);
+    return 0;
 }
 
 int sub_process(mysh_t *mysh)

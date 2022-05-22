@@ -116,7 +116,7 @@ int check_input_semicolon(mysh_t *mysh, char *buffer);
 int check_input_presence(mysh_t *mysh, char *buffer);
 // exec_bin.c
 void exec_bin_error(mysh_t *mysh, char *exe);
-void exec_bin(mysh_t *mysh);
+int exec_bin(mysh_t *mysh);
 int sub_process(mysh_t *mysh);
 // exec_functions.c
 bool managed_function(char *exec);
@@ -143,6 +143,6 @@ char *my_get_str_tochar_loop(char *str, char limit, int rec, int *i);
 char *find_path(char **myav, char **all_paths);
 bool is_exec(char *str);
 char *get_env_path(mysh_t *mysh);
-void get_path(mysh_t *mysh);
+int get_path(mysh_t *mysh);
 
 #endif // !_42SH_H_
