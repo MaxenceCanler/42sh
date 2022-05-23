@@ -14,10 +14,16 @@ int left_redirect(mysh_t *mysh, int index)
 
     mysh->myav = my_rm_tab_lines(mysh->myav, index, 2);
     mysh->myac = mysh->myac - 2;
-    (tmp) ? free(tmp) : 0;
-    if (redirect_input(mysh, pathfile) == 84) {
-        (pathfile) ? free(pathfile) : 0;
-        return 84;
+    if (my_strlen(tmp) == 2) {
+        (tmp) ? free(tmp) : 0;
+        // TO DO : <<
+        my_printf("COUCOU FAUT FAIRE LES << ICI !\n");
+    } else {
+        (tmp) ? free(tmp) : 0;
+        if (redirect_input(mysh, pathfile) == 84) {
+            (pathfile) ? free(pathfile) : 0;
+            return 84;
+        }
     }
     (pathfile) ? free(pathfile) : 0;
     return 0;
