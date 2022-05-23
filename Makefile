@@ -9,6 +9,7 @@ BUILTIN_DIR		=	built-in/
 BUILTIN_FILES	=	env_tools.c		\
 					get_env.c		\
 					my_cd.c			\
+					my_echo.c		\
 					my_env.c		\
 					my_exit.c		\
 					my_pwd.c		\

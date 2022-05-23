@@ -23,6 +23,7 @@
 int my_char_isletter(char c);
 int my_char_isnum(char c);
 int my_char_isprintable(char c);
+int my_char_isspecial(char c);
 
 // src/my_printf
 // src/my_printf/conversion_specifiers
@@ -93,6 +94,7 @@ char *my_strcapitalize(char *str);
 char *my_strcat(char *dest, char const *src);
 int my_strcmp(char const *s1, char const *s2);
 char *my_strcpy(char *dest, char const *src);
+char *my_strdup_from(char *str, int i);
 char *my_strdup(char const *str);
 int my_strlen_tochar(char const *str, char c);
 int my_strlen(char const *str);

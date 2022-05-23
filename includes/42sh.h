@@ -36,6 +36,12 @@ void my_cd_sub_sub(mysh_t *mysh, int res, char *to_go);
 void my_cd_sub(mysh_t *mysh);
 void my_cd(mysh_t *mysh);
 void my_cd_home(mysh_t *mysh);
+// my_echo.c
+int echo_illegal_error(char c);
+bool echo_error(mysh_t *mysh, char *str);
+bool echo_var(mysh_t *mysh, char *str, int tmp_res);
+int echo_str(mysh_t *mysh, int tmp_res, char *str);
+void my_echo(mysh_t *mysh);
 // my_env.c
 void my_env(mysh_t *mysh);
 // my_exit.c

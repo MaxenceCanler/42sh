@@ -13,23 +13,26 @@ bool managed_function(char *exec)
         my_strcmp(exec, "env") &&
         my_strcmp(exec, "cd") &&
         my_strcmp(exec, "setenv") &&
-        my_strcmp(exec, "unsetenv"))
+        my_strcmp(exec, "unsetenv") &&
+        my_strcmp(exec, "echo"))
         return false;
     return true;
 }
 
 int my_commands(mysh_t *mysh)
 {
+    if (!my_strcmp(mysh->myav[0], "pwd"))
+        my_pwd(mysh);
+    if (!my_strcmp(mysh->myav[0], "env"))
+        my_env(mysh);
     if (!my_strcmp(mysh->myav[0], "cd"))
         my_cd(mysh);
     if (!my_strcmp(mysh->myav[0], "setenv"))
         my_setenv(mysh);
     if (!my_strcmp(mysh->myav[0], "unsetenv"))
         my_unsetenv(mysh);
-    if (!my_strcmp(mysh->myav[0], "pwd"))
-        my_pwd(mysh);
-    if (!my_strcmp(mysh->myav[0], "env"))
-        my_env(mysh);
+    if (!my_strcmp(mysh->myav[0], "echo"))
+        my_echo(mysh);
     return SUCCESS_CODE;
 }
 

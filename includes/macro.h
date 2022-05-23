@@ -29,6 +29,10 @@
     #define NO_DIR ": Not a directory.\n"
     #define NO_PERMISSION ": Permission denied.\n"
 
+    #define ECHO_NO_MATCH "echo: No match.\n"
+    #define ECHO_NO_VAR ": Undefined variable.\n"
+    #define ECHO_ILL_VAR "Illegal variable name."
+
     #define EXEC_PATH "/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/sbin"
 
     #define OPEN_FILE_FAIL "mysh: error: cannot open file\n"

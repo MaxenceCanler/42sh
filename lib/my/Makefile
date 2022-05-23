@@ -8,7 +8,8 @@
 CHAR_IS_DIR		=	my_char_is/
 CHAR_IS_FILES	=	my_char_isletter.c		\
 					my_char_isnum.c			\
-					my_char_isprintable.c
+					my_char_isprintable.c	\
+					my_char_isspecial.c
 CHAR_IS			=	$(addprefix $(CHAR_IS_DIR), $(CHAR_IS_FILES))
 
 PRINTF_DIR		=	my_printf/
@@ -47,6 +48,7 @@ STR_TOOLS_FILES	=	$(STR_IS)				\
 					my_strcat.c				\
 					my_strcmp.c				\
 					my_strcpy.c				\
+					my_strdup_from.c		\
 					my_strdup.c				\
 					my_strlen_tochar.c		\
 					my_strlen.c				\
