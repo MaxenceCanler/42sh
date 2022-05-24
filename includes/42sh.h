@@ -82,6 +82,8 @@ int reset_pipe(int fd[], pid_t pid, int pos);
 
 // prompt/
 // manage_prompt.c
+char *get_branch();
+void display_branch();
 void display_prompt(char *user, char *hostname, char *short_loc, int result);
 char *get_loc(mysh_t *mysh);
 void manage_prompt(mysh_t *mysh);
@@ -144,5 +146,7 @@ char *find_path(char **myav, char **all_paths);
 bool is_exec(char *str);
 char *get_env_path(mysh_t *mysh);
 void get_path(mysh_t *mysh);
-
+//open_file.c
+void read_file(int fd, char *(*buffer), size_t size_file);
+char *open_file(char *filepath);
 #endif // !_42SH_H_
