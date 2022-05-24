@@ -60,7 +60,9 @@ SRCS_FILES	=	$(BUILTIN)					\
 				manage_semicolon.c			\
 				manage_struct.c				\
 				parse_input.c				\
-				path_management.c
+				path_management.c			\
+				open_file.c
+
 SRCS		=	$(addprefix $(SRCS_DIR), $(SRCS_FILES))
 
 OBJS	=	$(SRCS:.c=.o)

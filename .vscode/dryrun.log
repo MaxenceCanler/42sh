@@ -1,0 +1,8 @@
+make --dry-run --keep-going --print-directory
+make: Entering directory '/home/Max/rendu/B-PSU-210-LIL-2-1-42sh-maxence.canler'
+make -C ./lib/my
+cc -I ./includes -I ./lib/my/includes   -c -o src/open_file.o src/open_file.c
+ 
+gcc -o 42sh src/built-in/env_tools.o src/built-in/get_env.o src/built-in/my_cd.o src/built-in/my_env.o src/built-in/my_exit.o src/built-in/my_pwd.o src/built-in/my_setenv.o src/built-in/my_unsetenv.o src/history/manage_history.o src/pipes/manage_pipe_arg.o src/pipes/manage_pipe.o src/pipes/reset_pipe.o src/prompt/manage_prompt.o src/get_arg/clean_buffer.o src/get_arg/get_myac.o src/get_arg/get_myav.o src/redirects/check_left_redirect_arg.o src/redirects/check_right_redirect_arg.o src/redirects/manage_redirect.o src/redirects/redirect_std.o src/redirects/reset_redir.o src/check_input_2.o src/check_input.o src/exec_bin.o src/exec_functions.o src/main.o src/manage_input.o src/manage_semicolon.o src/manage_struct.o src/parse_input.o src/path_management.o src/open_file.o -I ./includes -I ./lib/my/includes -L./lib/my -lmy
+make: Leaving directory '/home/Max/rendu/B-PSU-210-LIL-2-1-42sh-maxence.canler'
+ 

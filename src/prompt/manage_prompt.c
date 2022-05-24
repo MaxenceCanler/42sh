@@ -9,22 +9,17 @@
 
 void display_prompt(char *user, char *hostname, char *short_loc, int result)
 {
-    colorize(2, BOLD, TXT_BLUE);
+    (result == 0) ? colorize(2, BOLD, TXT_GREEN) : colorize(2, BOLD, TXT_RED);
+    my_printf("(%i)➤ ", result);
+    colorize(2, BOLD, TXT_MAGENTA);
     my_printf("%s@%s", user, hostname);
     reset_colorize();
     colorize(1, BOLD);
     my_putchar(':');
-    reset_colorize();
-    colorize(2, BOLD, TXT_MAGENTA);
+    colorize(2, BOLD, TXT_CYAN);
     my_printf("%s", short_loc);
-    reset_colorize();
-    if (result != 0) {
-        colorize(2, BOLD, TXT_RED);
-        my_printf(" %i", result);
-        reset_colorize();
-    }
-    colorize(1, BOLD);
-    my_putstr("$ ");
+    colorize(2, BOLD, TXT_YELLOW);
+    my_putstr(" ➳❥ ");
     reset_colorize();
 }
 
