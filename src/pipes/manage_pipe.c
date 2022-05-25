@@ -16,7 +16,7 @@ int manage_in_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
         return ERROR_CODE;
     }
     if (pid == 0) {
-        dup2(mysh->fd1[1], STDOUT_FILENO);
+        dup2(mysh->fd1[1], 1);
         close(mysh->fd1[0]);
         close(mysh->fd1[1]);
         check_input_commands(mysh, buffer, true);
@@ -34,8 +34,8 @@ int manage_middle_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
     }
     if (pid == 0) {
         close(mysh->fd1[1]);
-        dup2(mysh->fd1[0], STDIN_FILENO);
-        dup2(mysh->fd2[1], STDOUT_FILENO);
+        dup2(mysh->fd1[0], 0);
+        dup2(mysh->fd2[1], 1);
         check_input_commands(mysh, buffer, true);
     }
     return 0;
@@ -51,7 +51,7 @@ int manage_out_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
     }
     if (pid == 0) {
         close(mysh->fd1[1]);
-        dup2(mysh->fd1[0], STDIN_FILENO);
+        dup2(mysh->fd1[0], 0);
         check_input_commands(mysh, buffer, true);
     }
     close(mysh->fd1[0]);
