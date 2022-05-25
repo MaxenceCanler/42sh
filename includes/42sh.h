@@ -12,6 +12,7 @@
     #include "macro.h"
     #include "struct.h"
 
+    #include <dirent.h>
     #include <stdarg.h>
     #include <stdio.h>
     #include <signal.h>

@@ -8,9 +8,6 @@
 #ifndef _MACRO_H_
     #define _MACRO_H_
 
-    #define TRUE 1
-    #define FALSE 0
-
     #define FIRST_PIPE 1
     #define MIDDLE_PIPE 2
     #define LAST_PIPE 3
@@ -25,9 +22,13 @@
     #define MYSH_TOO_MANY_ARG "mysh: too many arguments\n"
 
     #define CD_TOO_MANY_ARG "mysh: cd: too many arguments\n"
+
     #define NO_FILE_OR_DIR ": No such file or directory.\n"
     #define NO_DIR ": Not a directory.\n"
     #define NO_PERMISSION ": Permission denied.\n"
+    #define NO_CMD ": Command not found.\n"
+
+    #define MISSING_QUOTE "Unmatched \'\"\'\n"
 
     #define ECHO_NO_MATCH "echo: No match.\n"
     #define ECHO_NO_VAR ": Undefined variable.\n"

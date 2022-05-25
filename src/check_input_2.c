@@ -9,10 +9,10 @@
 
 bool not_managed(char *str)
 {
-    // if (my_str_have(str, "<<")) {
-    //     my_putstr_error("./mysh: \"<<\" not managed.\n");
-    //     return true;
-    // }
+    if (my_str_have(str, "<<")) {
+        my_putstr_error("./mysh: \"<<\" not managed.\n");
+        return true;
+    }
     return false;
 }
 
