@@ -81,23 +81,25 @@ void my_cd(mysh_t *mysh)
 
 void my_cd_home(mysh_t *mysh)
 {
-    char *tmp = get_env("HOME", mysh->myenv);
-    char *tmp_2 = get_env("PWD", mysh->myenv);
+    char *home = get_env("HOME", mysh->myenv);
+    char *pwd = get_env("PWD", mysh->myenv);
     char *home_loc = NULL;
     char buffer[BUFF_SIZE];
 
     mysh->result = SUCCESS_CODE;
-    if ((home_loc = my_malloc_str(my_strlen(tmp) + 2)) == NULL)
-        exit(mysh->result = ERROR_CODE);
-    my_strcpy(home_loc, "/");
-    my_strcat(home_loc, tmp);
-    free(tmp);
-    if (chdir(home_loc) == -1) {
-        mysh->result = error_cd(home_loc);
-    } else {
-        add_env(mysh, "OLDPWD", tmp_2);
-        add_env(mysh, "PWD", getcwd(buffer, BUFF_SIZE));
+    if (home) {
+        if ((home_loc = my_malloc_str(my_strlen(home) + 2)) == NULL)
+            exit(mysh->result = ERROR_CODE);
+        my_strcpy(home_loc, "/");
+        my_strcat(home_loc, home);
+        (home) ? free(home) : 0;
+        if (chdir(home_loc) == -1) {
+            mysh->result = error_cd(home_loc);
+        } else {
+            add_env(mysh, "OLDPWD", pwd);
+            add_env(mysh, "PWD", getcwd(buffer, BUFF_SIZE));
+        }
     }
-    (tmp_2) ? free(tmp_2) : 0;
+    (pwd) ? free(pwd) : 0;
     (home_loc) ? free(home_loc) : 0;
 }

@@ -74,6 +74,8 @@ char *get_loc(mysh_t *mysh)
             short_loc = my_get_str_tochar(location, '/', 1);
             short_loc = my_revstr(short_loc);
         }
+    } else {
+        short_loc = my_strdup("LOCATION");
     }
     (home) ? free(home) : 0;
     (location) ? free(location) : 0;
@@ -85,8 +87,10 @@ void manage_prompt(mysh_t *mysh)
     char *user = get_env("USER", mysh->myenv);
     char *hostname = get_env("HOSTNAME", mysh->myenv);
     char *short_loc = get_loc(mysh);
-    display_prompt(user, hostname, short_loc, mysh->result);
 
+    (!user) ? user = my_strdup("USER") : 0;
+    (!hostname) ? hostname = my_strdup("HOSTNAME") : 0;
+    display_prompt(user, hostname, short_loc, mysh->result);
     (user) ? free(user) : 0;
     (hostname) ? free(hostname) : 0;
     (short_loc) ? free(short_loc) : 0;
