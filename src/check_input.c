@@ -24,8 +24,10 @@ int check_input_commands(mysh_t *mysh, char *tmp, bool child)
 
 int check_input_pipe(mysh_t *mysh, char *tmp)
 {
-    if (my_str_have(tmp, "|"))
-        return setup_pipe(mysh, tmp);
+    char **tmp2 = str_to_word_array(tmp, "|");
+    if (my_str_have(tmp, "|")) {
+        return pipe_exec(mysh, tmp2);
+    }
     else
         return check_input_commands(mysh, tmp, false);
 }

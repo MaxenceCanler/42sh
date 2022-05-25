@@ -149,4 +149,14 @@ void get_path(mysh_t *mysh);
 //open_file.c
 void read_file(int fd, char *(*buffer), size_t size_file);
 char *open_file(char *filepath);
+//my_str_to_word_array.c
+int delimiter(char *d, char c);
+void world_fill(char *dest, char *str, char* d, int i);
+int count_word(char *str, char *d);
+int len_word(char *str, char *d, int i);
+char **str_to_word_array(char *src, char *d);
+//clean_str.c
+char *str_tab(char *str);
+int verif_char(char c, char *d);
+char *clean_str(char *str, char *d);
 #endif // !_42SH_H_

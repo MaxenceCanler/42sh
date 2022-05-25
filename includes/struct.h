@@ -16,9 +16,11 @@ typedef struct mysh_s {
     char **myenv;
     int result;
     bool input;
-    int fd_in;
+    int fd1[2];
     int save_stdin;
     bool output;
+    int fd2[2];
+    int fd_in;
     int fd_out;
     int save_stdout;
 } mysh_t;
