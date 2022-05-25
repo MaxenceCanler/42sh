@@ -9,15 +9,16 @@
 
 int manage_in_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 {
+    pipe(mysh->fd1);
     pid = fork();
     if (pid < 0) {
         perror("fork");
         return ERROR_CODE;
     }
     if (pid == 0) {
-        dup2(fd[1], STDOUT_FILENO);
-        close(fd[0]);
-        close(fd[1]);
+        dup2(mysh->fd1[1], STDOUT_FILENO);
+        close(mysh->fd1[0]);
+        close(mysh->fd1[1]);
         check_input_commands(mysh, buffer, true);
     }
     return 0;
@@ -25,16 +26,16 @@ int manage_in_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 
 int manage_middle_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 {
+    pipe(mysh->fd2);
     pid = fork();
     if (pid < 0) {
         perror("fork");
         return ERROR_CODE;
     }
     if (pid == 0) {
-        dup2(fd[0], STDIN_FILENO);
-        dup2(fd[1], STDOUT_FILENO);
-        close(fd[0]);
-        close(fd[1]);
+        close(mysh->fd1[1]);
+        dup2(mysh->fd1[0], STDIN_FILENO);
+        dup2(mysh->fd2[1], STDOUT_FILENO);
         check_input_commands(mysh, buffer, true);
     }
     return 0;
@@ -42,17 +43,20 @@ int manage_middle_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 
 int manage_out_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 {
+    pipe(mysh->fd2);
     pid = fork();
     if (pid < 0) {
         perror("fork");
         return ERROR_CODE;
     }
     if (pid == 0) {
-        close(fd[1]);
-        dup2(fd[0], STDIN_FILENO);
+        close(mysh->fd1[1]);
+        dup2(mysh->fd1[0], STDIN_FILENO);
         check_input_commands(mysh, buffer, true);
     }
-    return 0;
+    close(mysh->fd1[0]);
+    close(mysh->fd1[1]);
+    waitpid(mysh->pid, &mysh->status, 0);
 }
 
 int do_pipe(mysh_t *mysh, int fd[], char *buffer, int pos)

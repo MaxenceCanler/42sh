@@ -23,6 +23,8 @@ typedef struct mysh_s {
     int fd_in;
     int fd_out;
     int save_stdout;
+    int pid;
+    int status;
 } mysh_t;
 
 #endif // !_STRUCT_H_
