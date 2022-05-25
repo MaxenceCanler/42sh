@@ -88,6 +88,8 @@ int reset_pipe(int fd[], pid_t pid, int pos);
 
 // prompt/
 // manage_prompt.c
+char *get_branch();
+void display_branch();
 void display_prompt(char *user, char *hostname, char *short_loc, int result);
 char *get_loc(mysh_t *mysh);
 void manage_prompt(mysh_t *mysh);
@@ -150,5 +152,17 @@ char *find_path(char **myav, char **all_paths);
 bool is_exec(char *str);
 char *get_env_path(mysh_t *mysh);
 int get_path(mysh_t *mysh);
-
+//open_file.c
+void read_file(int fd, char *(*buffer), size_t size_file);
+char *open_file(char *filepath);
+//my_str_to_word_array.c
+int delimiter(char *d, char c);
+void world_fill(char *dest, char *str, char* d, int i);
+int count_word(char *str, char *d);
+int len_word(char *str, char *d, int i);
+char **str_to_word_array(char *src, char *d);
+//clean_str.c
+char *str_tab(char *str);
+int verif_char(char c, char *d);
+char *clean_str(char *str, char *d);
 #endif // !_42SH_H_

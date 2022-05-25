@@ -24,8 +24,9 @@ int check_input_commands(mysh_t *mysh, char *tmp, bool child)
 
 int check_input_pipe(mysh_t *mysh, char *tmp)
 {
-    if (my_str_have(tmp, "|"))
+    if (my_str_have(tmp, "|")) {
         return setup_pipe(mysh, tmp);
+    }
     else
         return check_input_commands(mysh, tmp, false);
 }
