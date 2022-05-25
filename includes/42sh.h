@@ -87,10 +87,11 @@ int do_pipe(mysh_t *mysh, int fd[], char *buffer, int pos);
 int reset_pipe(int fd[], pid_t pid, int pos);
 
 // prompt/
-// manage_prompt.c
-char *get_branch();
-void display_branch();
+// display_prompt.c
+void display_branch(void);
 void display_prompt(char *user, char *hostname, char *short_loc, int result);
+// manage_prompt.c
+char *get_branch(void);
 char *get_loc(mysh_t *mysh);
 void manage_prompt(mysh_t *mysh);
 
@@ -157,7 +158,7 @@ void read_file(int fd, char *(*buffer), size_t size_file);
 char *open_file(char *filepath);
 //my_str_to_word_array.c
 int delimiter(char *d, char c);
-void world_fill(char *dest, char *str, char* d, int i);
+void world_fill(char *dest, char *str, char *d, int i);
 int count_word(char *str, char *d);
 int len_word(char *str, char *d, int i);
 char **str_to_word_array(char *src, char *d);

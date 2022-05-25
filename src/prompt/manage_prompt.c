@@ -7,7 +7,7 @@
 
 #include "42sh.h"
 
-char *get_branch()
+char *get_branch(void)
 {
     char *str = open_file(".git/HEAD");
     char *branch = NULL;
@@ -27,36 +27,6 @@ char *get_branch()
     branch[j] = str[i];
     free(str);
     return branch;
-}
-
-void display_branch()
-{
-    char *branch = get_branch();
-
-    colorize(2, BOLD, TXT_BLUE);
-    my_printf(" git:(");
-    colorize(2, BOLD, TXT_RED);
-    my_printf("%s", branch);
-    colorize(2, BOLD, TXT_BLUE);
-    my_printf(")");
-    free (branch);
-}
-
-void display_prompt(char *user, char *hostname, char *short_loc, int result)
-{
-    char *verif = open_file(".git/HEAD");
-
-    (result == 0) ? colorize(2, BOLD, TXT_GREEN) : colorize(2, BOLD, TXT_RED);
-    my_printf("(%i)➤ ", result);
-    colorize(2, BOLD, TXT_WHITE);
-    my_putchar(':');
-    colorize(2, BOLD, TXT_CYAN);
-    my_printf("%s", short_loc);
-    (verif) ? display_branch() : 0;
-    (verif) ? free (verif) : 0;
-    colorize(2, BOLD, TXT_YELLOW);
-    my_putstr(" ➳❥ ");
-    reset_colorize();
 }
 
 char *get_loc(mysh_t *mysh)

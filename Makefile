@@ -28,7 +28,8 @@ PIPES_FILES		=	manage_pipe_arg.c		\
 PIPES			=	$(addprefix $(PIPES_DIR), $(PIPES_FILES))
 
 PROMPT_DIR		=	prompt/
-PROMPT_FILES	=	manage_prompt.c
+PROMPT_FILES	=	display_prompt.c	\
+					manage_prompt.c
 PROMPT			=	$(addprefix $(PROMPT_DIR), $(PROMPT_FILES))
 
 GET_ARG_DIR		=	get_arg/
