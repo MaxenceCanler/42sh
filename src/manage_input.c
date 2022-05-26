@@ -47,19 +47,20 @@ int get_arg(char *tmp, mysh_t *mysh)
 int get_commands(char *buffer, t_ul buff_size, mysh_t *mysh)
 {
     int getline_result = 0;
+    int tty = isatty(STDIN_FILENO);
 
-    manage_prompt(mysh);
+    (tty) ? manage_prompt(mysh) : 0;
     while ((getline_result = getline(&buffer, &buff_size, stdin))) {
         if (getline_result <= 0) {
-            my_putstr("exit");
+            (tty) ? my_putstr("exit") : 0;
             break;
         }
         if ((check_input_presence(mysh, buffer)) == 1)
             break;
-        manage_prompt(mysh);
+        (tty) ? manage_prompt(mysh) : 0;
     }
     (buffer) ? free(buffer) : 0;
-    write(1, "\n", 1);
+    (tty) ? write(1, "\n", 1) : 0;
     return SUCCESS_CODE;
 }
 
