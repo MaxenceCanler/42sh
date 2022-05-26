@@ -5,7 +5,7 @@
 ## Makefile for 42sh
 ##
 
-BUILTIN_DIR		=	built-in/
+BUILTIN_DIR		=	builtins/
 BUILTIN_FILES	=	env_tools.c		\
 					get_env.c		\
 					my_cd.c			\
@@ -46,6 +46,14 @@ REDIRECTS_FILES	=	check_left_redirect_arg.c	\
 					reset_redir.c
 REDIRECTS		=	$(addprefix $(REDIRECTS_DIR), $(REDIRECTS_FILES))
 
+SEPARATORS_DIR		=	separators/
+SEPARATORS_FILES	=	manage_semicolon.c
+SEPARATORS			=	$(addprefix $(SEPARATORS_DIR), $(SEPARATORS_FILES))
+
+TOOLS_DIR	=	tools/
+TOOLS_FILES	=	my_str_to_word_array.c
+TOOLS		=	$(addprefix $(TOOLS_DIR), $(TOOLS_FILES))
+
 SRCS_DIR	=	src/
 SRCS_FILES	=	$(BUILTIN)					\
 				$(HISTORY)					\
@@ -53,18 +61,19 @@ SRCS_FILES	=	$(BUILTIN)					\
 				$(PROMPT)					\
 				$(GET_ARG)					\
 				$(REDIRECTS)				\
+				$(SEPARATORS)				\
+				$(TOOLS)					\
 				check_input_2.c				\
 				check_input.c				\
 				exec_bin.c					\
 				exec_functions.c			\
 				main.c						\
+				manage_arg.c				\
 				manage_input.c				\
-				manage_semicolon.c			\
 				manage_struct.c				\
 				parse_input.c				\
 				path_management.c			\
 				open_file.c					\
-				my_str_to_word_array.c 		\
 				clean_str.c
 
 SRCS		=	$(addprefix $(SRCS_DIR), $(SRCS_FILES))

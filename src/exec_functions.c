@@ -36,6 +36,22 @@ int my_commands(mysh_t *mysh)
     return SUCCESS_CODE;
 }
 
+static void use_command_no_child(mysh_t *mysh)
+{
+    if (managed_function(mysh->myav[0]) == true)
+        my_commands(mysh);
+    else
+        sub_process(mysh);
+}
+
+static void use_command_child(mysh_t *mysh)
+{
+    if (managed_function(mysh->myav[0]) == true)
+        exit(my_commands(mysh));
+    else
+        exec_bin(mysh);
+}
+
 int use_commands(mysh_t *mysh, bool child)
 {
     if (!my_strcmp(mysh->myav[0], "exit")) {
@@ -44,17 +60,10 @@ int use_commands(mysh_t *mysh, bool child)
         (mysh->myav) ? my_free_double_tab(mysh->myav) : 0;
         return 1;
     }
-    if (!child) {
-        if (managed_function(mysh->myav[0]) == true)
-            my_commands(mysh);
-        else
-            sub_process(mysh);
-    } else {
-        if (managed_function(mysh->myav[0]) == true)
-            exit(my_commands(mysh));
-        else
-            exec_bin(mysh);
-    }
+    if (!child)
+        use_command_no_child(mysh);
+    else
+        use_command_child(mysh);
     reset_redir(mysh);
     (mysh->myav) ? my_free_double_tab(mysh->myav) : 0;
     return SUCCESS_CODE;

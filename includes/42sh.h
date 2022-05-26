@@ -25,7 +25,7 @@
     #include <sys/types.h>
 
 // src/
-// built-in/
+// builtins/
 // env_tools.c
 char *assemble_line(char *var_name, char *new_value);
 void replace_env(mysh_t *mysh, char **new_env);
@@ -117,6 +117,19 @@ int redirect_output(mysh_t *mysh, char *filepath, bool append);
 // reset_redir.c
 void reset_redir(mysh_t *mysh);
 
+// separators/
+// manage_semicolon.c
+int setup_semicolon(mysh_t *mysh, char *buffer);
+int do_semicolon(mysh_t *mysh, char *buffer, int *act_nb_semicolon);
+
+// tools/
+//my_str_to_word_array.c
+int delimiter(char *d, char c);
+void world_fill(char *dest, char *str, char *d, int i);
+int count_word(char *str, char *d);
+int len_word(char *str, char *d, int i);
+char **str_to_word_array(char *src, char *d);
+
 // check_input_2.c
 bool not_managed(char *str);
 bool check_void_input(char *buffer);
@@ -136,15 +149,14 @@ int my_commands(mysh_t *mysh);
 int use_commands(mysh_t *mysh, bool child);
 // main.c
 int main(int ac, char **av, char **env);
-// manage_input.c
+// manage_arg.c
 char *rm_str_start(char *str, int start);
 int rm_double_quotes(char **tab);
 int get_arg(char *tmp, mysh_t *mysh);
+// manage_input.c
+void manage_ctrl_c(int sig);
 int get_commands(char *buffer, t_ul buff_size, mysh_t *mysh);
 int setup_commands(mysh_t *mysh);
-// manage_semicolon.c
-int setup_semicolon(mysh_t *mysh, char *buffer);
-int do_semicolon(mysh_t *mysh, char *buffer, int *act_nb_semicolon);
 // manage_struct.c
 int init_struct(mysh_t *mysh, char **env);
 int free_struct(mysh_t *mysh);
@@ -159,12 +171,6 @@ int get_path(mysh_t *mysh);
 //open_file.c
 void read_file(int fd, char *(*buffer), size_t size_file);
 char *open_file(char *filepath);
-//my_str_to_word_array.c
-int delimiter(char *d, char c);
-void world_fill(char *dest, char *str, char *d, int i);
-int count_word(char *str, char *d);
-int len_word(char *str, char *d, int i);
-char **str_to_word_array(char *src, char *d);
 //clean_str.c
 char *str_tab(char *str);
 int verif_char(char c, char *d);
