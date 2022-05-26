@@ -9,12 +9,17 @@
 
 int error_bin_access(char *exe, char *name)
 {
-    DIR  *dip;
+    DIR *dip;
 
     if ((dip = opendir(exe)) != NULL) {
         closedir(dip);
-        my_putstr_error(name);
-        return my_error_return(NO_PERMISSION);
+        if (name[0] == '\0') {
+            my_putstr_error(name);
+            return my_error_return(NO_CMD);
+        } else {
+            my_putstr_error(name);
+            return my_error_return(NO_PERMISSION);
+        }
     }
     if (access(exe, F_OK)) {
         my_putstr_error(name);
@@ -39,7 +44,20 @@ int exec_bin(mysh_t *mysh)
     get_path(mysh);
     exec_bin_error(mysh, exe);
     free(exe);
-    execve(mysh->myav[0], mysh->myav, mysh->myenv);
+    return execve(mysh->myav[0], mysh->myav, mysh->myenv);
+}
+
+int check_segfault(mysh_t *mysh, int status)
+{
+    if (WIFSIGNALED(status)) {
+        if (WTERMSIG(status) == SIGFPE)
+            my_putstr("Floating exception");
+        if (WTERMSIG(status) == SIGSEGV)
+            my_putstr("Segmentation fault");
+        if (WCOREDUMP(status))
+            my_putstr(" (core dumped)\n");
+        return mysh->result = ERROR_CODE;
+    }
     return 0;
 }
 
@@ -57,5 +75,10 @@ int sub_process(mysh_t *mysh)
     } else {
         exec_bin(mysh);
     }
-    return SUCCESS_CODE;
+    // if (errno == 8) {
+        // write(1, mysh->myav[0], my_strlen(mysh->myav[0]));
+        // write(1, ": Exec format error. Wrong Architecture.\n", 41);
+    // }
+    check_segfault(mysh, status);
+    return 0;
 }

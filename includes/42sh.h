@@ -12,6 +12,7 @@
     #include "macro.h"
     #include "struct.h"
 
+    #include <errno.h>
     #include <dirent.h>
     #include <stdarg.h>
     #include <stdio.h>
@@ -127,6 +128,7 @@ int check_input_presence(mysh_t *mysh, char *buffer);
 // exec_bin.c
 void exec_bin_error(mysh_t *mysh, char *exe);
 int exec_bin(mysh_t *mysh);
+int check_segfault(mysh_t *mysh, int status);
 int sub_process(mysh_t *mysh);
 // exec_functions.c
 bool managed_function(char *exec);
