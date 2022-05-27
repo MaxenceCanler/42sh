@@ -26,25 +26,16 @@ int check_input_pipe(mysh_t *mysh, char *tmp)
 {
     if (my_str_have(tmp, "|")) {
         return setup_pipe(mysh, tmp);
-    }
-    else
+    } else
         return check_input_commands(mysh, tmp, false);
 }
-
-// int check_input_logical_op(mysh_t *mysh, char *tmp)
-// {
-//     if (my_str_have(tmp, "&&") || my_str_have(tmp, "||"))
-//         return setup_logical_op(mysh, tmp);
-//     else
-//         return check_input_pipe(mysh, tmp);
-// }
 
 int check_input_semicolon(mysh_t *mysh, char *buffer)
 {
     if (my_str_have(buffer, ";"))
         return setup_semicolon(mysh, buffer);
     else
-        return check_input_pipe(mysh, buffer); //input_logical_op
+        return check_input_pipe(mysh, buffer);
 }
 
 int check_optional_input(mysh_t *mysh, char *buffer)
@@ -67,10 +58,8 @@ int check_input_presence(mysh_t *mysh, char *buffer)
     char *tmp = NULL;
 
     if (!check_void_input(buffer)) {
-        if ((tmp = clean_buffer(buffer)) == NULL) {
-            // missing free
+        if ((tmp = clean_buffer(buffer)) == NULL)
             return 0;
-        }
         return check_optional_input(mysh, tmp);
     }
     return 0;

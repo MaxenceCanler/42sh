@@ -45,8 +45,7 @@ char *get_env_path(mysh_t *mysh)
     char *path_env = get_env("PATH", mysh->myenv);
 
     if (path_env == NULL) {
-        (path_env) ? free(path_env) : 0;
-        return NULL;
+        path = my_strdup(EXEC_PATH);
     } else {
         path = my_strdup(path_env);
         (path_env) ? free(path_env) : 0;
@@ -54,7 +53,7 @@ char *get_env_path(mysh_t *mysh)
     return path;
 }
 
-int get_path(mysh_t *mysh)
+void get_path(mysh_t *mysh)
 {
     char **all_paths = NULL;
     char *bin = NULL;
@@ -62,8 +61,6 @@ int get_path(mysh_t *mysh)
 
     if (is_exec(mysh->myav[0]) == false) {
         path = get_env_path(mysh);
-        if (path == NULL)
-            return 84;
         all_paths = my_str_to_tab(path, all_paths, ':');
         bin = find_path(mysh->myav, all_paths);
         my_free_double_tab(all_paths);
@@ -74,5 +71,4 @@ int get_path(mysh_t *mysh)
         }
     }
     free(path);
-    return 0;
 }

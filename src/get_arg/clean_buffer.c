@@ -7,15 +7,14 @@
 
 #include "42sh.h"
 
-static int clean_buffer_char(char *buffer, char *tmp, int *i, int *j)
+static void clean_buffer_char(char *buffer, char *tmp, int *i, int *j)
 {
     if (buffer[*i] == '"') {
         for (int count = 0; count < 2; (*i)++) {
             tmp[*j] = buffer[*i];
             (*j)++;
             (buffer[*i] == '"') ? count++ : 0;
-            if (buffer[*i] == '\0')
-                return my_error_return(MISSING_QUOTE);
+            (buffer[*i] == '\0') ? exit(84) : 0;
         }
     }
     if (buffer[*i] != '"' && buffer[*i] != ' ' && buffer[*i] != '\t') {
@@ -24,10 +23,9 @@ static int clean_buffer_char(char *buffer, char *tmp, int *i, int *j)
             (*j)++;
         }
     }
-    return 0;
 }
 
-static int clean_buffer_space(char *buffer, char *tmp, int *i, int *j)
+static void clean_buffer_space(char *buffer, char *tmp, int *i, int *j)
 {
     if (buffer[*i] == ' ' || buffer[*i] == '\t') {
         for (; buffer[*i] == ' ' || buffer[*i] == '\t'; (*i)++);
@@ -41,7 +39,6 @@ static int clean_buffer_space(char *buffer, char *tmp, int *i, int *j)
         }
     }
     tmp[*j] = '\0';
-    return 0;
 }
 
 // Remove extra spaces from a given string.
@@ -55,8 +52,7 @@ char *clean_buffer(char *buffer)
         return NULL;
     for (; buffer[i] == ' ' || buffer[i] == '\t'; i++);
     while (buffer[i] != '\0') {
-        if (clean_buffer_char(buffer, tmp, &i, &j) == 84)
-            return NULL;
+        clean_buffer_char(buffer, tmp, &i, &j);
         clean_buffer_space(buffer, tmp, &i, &j);
     }
     return tmp;

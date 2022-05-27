@@ -7,58 +7,26 @@
 
 #include "42sh.h"
 
-int error_bin_access(char *exe, char *name)
-{
-    DIR *dip;
-
-    if ((dip = opendir(exe)) != NULL) {
-        closedir(dip);
-        if (name[0] == '\0') {
-            my_putstr_error(name);
-            return my_error_return(NO_CMD);
-        } else {
-            my_putstr_error(name);
-            return my_error_return(NO_PERMISSION);
-        }
-    }
-    if (access(exe, F_OK)) {
-        my_putstr_error(name);
-        return my_error_return(NO_CMD);
-    }
-    return 0;
-}
-
 void exec_bin_error(mysh_t *mysh, char *exe)
 {
-    if (error_bin_access(mysh->myav[0], exe)) {
-        free(exe);
-        exit(mysh->result = ERROR_CODE);
-    }
+    mysh->result = ERROR_CODE;
+    my_putstr(exe);
+    my_putstr(": Command not found.\n");
+    free(exe);
+    exit(mysh->result);
 }
 
-int exec_bin(mysh_t *mysh)
+void exec_bin(mysh_t *mysh)
 {
     char *exe = my_strdup(mysh->myav[0]);
 
     mysh->result = SUCCESS_CODE;
     get_path(mysh);
-    exec_bin_error(mysh, exe);
+    if (access(mysh->myav[0], F_OK))
+        exec_bin_error(mysh, exe);
+    if (execve(mysh->myav[0], mysh->myav, mysh->myenv))
+        exec_bin_error(mysh, exe);
     free(exe);
-    return execve(mysh->myav[0], mysh->myav, mysh->myenv);
-}
-
-int check_segfault(mysh_t *mysh, int status)
-{
-    if (WIFSIGNALED(status)) {
-        if (WTERMSIG(status) == SIGFPE)
-            my_putstr("Floating exception");
-        if (WTERMSIG(status) == SIGSEGV)
-            my_putstr("Segmentation fault");
-        if (WCOREDUMP(status))
-            my_putstr(" (core dumped)\n");
-        return mysh->result = ERROR_CODE;
-    }
-    return 0;
 }
 
 int sub_process(mysh_t *mysh)
@@ -75,10 +43,5 @@ int sub_process(mysh_t *mysh)
     } else {
         exec_bin(mysh);
     }
-    // if (errno == 8) {
-        // write(1, mysh->myav[0], my_strlen(mysh->myav[0]));
-        // write(1, ": Exec format error. Wrong Architecture.\n", 41);
-    // }
-    check_segfault(mysh, status);
-    return 0;
+    return SUCCESS_CODE;
 }

@@ -12,13 +12,11 @@ char *get_history_path(mysh_t *mysh)
     char *pathfile = NULL;
     char *home_path = get_env("HOME", mysh->myenv);
 
-    if (home_path == NULL)
-        home_path = my_strdup(mysh->rescue_history_loc);
     if ((pathfile = my_malloc_str(my_strlen(home_path) + 15)) == NULL)
         return NULL;
     pathfile = my_strcpy(pathfile, home_path);
     pathfile = my_strcat(pathfile, "/.mysh_history");
-    (home_path) ? free(home_path) : 0;
+    free(home_path);
     return pathfile;
 }
 
