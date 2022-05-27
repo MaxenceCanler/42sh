@@ -30,19 +30,23 @@ int error_bin_access(char *exe, char *name)
 
 void exec_bin_error(mysh_t *mysh, char *exe)
 {
-    if (error_bin_access(mysh->myav[0], exe)) {
-        free(exe);
-        exit(mysh->result = ERROR_CODE);
-    }
+    mysh->result = ERROR_CODE;
+    my_putstr(exe);
+    my_putstr(": Command not found.\n");
+    free(exe);
+    exit(mysh->result);
 }
 
-int exec_bin(mysh_t *mysh)
+void exec_bin(mysh_t *mysh)
 {
     char *exe = my_strdup(mysh->myav[0]);
 
     mysh->result = SUCCESS_CODE;
     get_path(mysh);
-    exec_bin_error(mysh, exe);
+    if (access(mysh->myav[0], F_OK))
+        exec_bin_error(mysh, exe);
+    if (execve(mysh->myav[0], mysh->myav, mysh->myenv))
+        exec_bin_error(mysh, exe);
     free(exe);
     return execve(mysh->myav[0], mysh->myav, mysh->myenv);
 }
