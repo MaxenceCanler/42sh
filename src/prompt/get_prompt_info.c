@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** 42sh
 ** File description:
-** manage_prompt.c for 42sh
+** get_prompt_info.c for 42sh
 */
 
 #include "42sh.h"

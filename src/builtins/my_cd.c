@@ -19,7 +19,7 @@ int error_cd(char *location)
     }
     if (access(location, R_OK) == -1) {
         my_putstr_error(location);
-        return my_error_return(NO_PERMISSION);
+        return my_error_return(NO_PERM);
     }
     return ERROR_CODE;
 }

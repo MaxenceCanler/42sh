@@ -18,7 +18,7 @@ int error_bin_access(char *exe, char *name)
             return my_error_return(NO_CMD);
         } else {
             my_putstr_error(name);
-            return my_error_return(NO_PERMISSION);
+            return my_error_return(NO_PERM);
         }
     }
     if (access(exe, F_OK)) {
@@ -51,11 +51,11 @@ int check_segfault(mysh_t *mysh, int status)
 {
     if (WIFSIGNALED(status)) {
         if (WTERMSIG(status) == SIGFPE)
-            my_putstr("Floating exception");
+            my_putstr(FLOAT_EXCEPT);
         if (WTERMSIG(status) == SIGSEGV)
-            my_putstr("Segmentation fault");
+            my_putstr(SEGFAULT);
         if (WCOREDUMP(status))
-            my_putstr(" (core dumped)\n");
+            my_putstr(CORE_DUMP);
         return mysh->result = ERROR_CODE;
     }
     return 0;
@@ -76,8 +76,8 @@ int sub_process(mysh_t *mysh)
         exec_bin(mysh);
     }
     // if (errno == 8) {
-        // write(1, mysh->myav[0], my_strlen(mysh->myav[0]));
-        // write(1, ": Exec format error. Wrong Architecture.\n", 41);
+    //     write(1, mysh->myav[0], my_strlen(mysh->myav[0]));
+    //     my_putstr_error(WRONG_ARCH);
     // }
     check_segfault(mysh, status);
     return 0;

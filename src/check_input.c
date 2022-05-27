@@ -67,10 +67,8 @@ int check_input_presence(mysh_t *mysh, char *buffer)
     char *tmp = NULL;
 
     if (!check_void_input(buffer)) {
-        if ((tmp = clean_buffer(buffer)) == NULL) {
-            // missing free
+        if ((tmp = clean_buffer(buffer)) == NULL)
             return 0;
-        }
         return check_optional_input(mysh, tmp);
     }
     return 0;

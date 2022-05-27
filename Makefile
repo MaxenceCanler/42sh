@@ -29,7 +29,7 @@ PIPES			=	$(addprefix $(PIPES_DIR), $(PIPES_FILES))
 
 PROMPT_DIR		=	prompt/
 PROMPT_FILES	=	display_prompt.c	\
-					manage_prompt.c
+					get_prompt_info.c
 PROMPT			=	$(addprefix $(PROMPT_DIR), $(PROMPT_FILES))
 
 GET_ARG_DIR		=	get_arg/
@@ -51,7 +51,8 @@ SEPARATORS_FILES	=	manage_semicolon.c
 SEPARATORS			=	$(addprefix $(SEPARATORS_DIR), $(SEPARATORS_FILES))
 
 TOOLS_DIR	=	tools/
-TOOLS_FILES	=	my_str_to_word_array.c
+TOOLS_FILES	=	my_str_to_word_array.c	\
+				clean_str.c
 TOOLS		=	$(addprefix $(TOOLS_DIR), $(TOOLS_FILES))
 
 SRCS_DIR	=	src/
@@ -73,9 +74,7 @@ SRCS_FILES	=	$(BUILTIN)					\
 				manage_struct.c				\
 				parse_input.c				\
 				path_management.c			\
-				open_file.c					\
-				clean_str.c
-
+				open_file.c
 SRCS		=	$(addprefix $(SRCS_DIR), $(SRCS_FILES))
 
 OBJS	=	$(SRCS:.c=.o)

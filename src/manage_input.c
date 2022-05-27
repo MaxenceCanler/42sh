@@ -29,6 +29,7 @@ int get_commands(char *buffer, t_ul buff_size, mysh_t *mysh)
         signal(SIGINT, manage_ctrl_c);
         if ((check_input_presence(mysh, buffer)) == 1)
             break;
+        (tty) ? my_putchar('\n') : 0;
         (tty) ? manage_prompt(mysh) : 0;
     }
     (buffer) ? free(buffer) : 0;

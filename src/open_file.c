@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2022
-** Corewar
+** 42sh
 ** File description:
-** file_management.c for asm
+** open_file.c for 42sh
 */
 
 #include "42sh.h"

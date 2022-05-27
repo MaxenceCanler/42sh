@@ -15,7 +15,7 @@ int delimiter(char *d, char c)
     return 0;
 }
 
-void world_fill(char *dest, char *str, char* d, int i)
+void world_fill(char *dest, char *str, char *d, int i)
 {
     int c = 0;
     int temp = i;

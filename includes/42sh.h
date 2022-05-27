@@ -123,7 +123,11 @@ int setup_semicolon(mysh_t *mysh, char *buffer);
 int do_semicolon(mysh_t *mysh, char *buffer, int *act_nb_semicolon);
 
 // tools/
-//my_str_to_word_array.c
+// clean_str.c
+char *str_tab(char *str);
+int verif_char(char c, char *d);
+char *clean_str(char *str, char *d);
+// my_str_to_word_array.c
 int delimiter(char *d, char c);
 void world_fill(char *dest, char *str, char *d, int i);
 int count_word(char *str, char *d);
@@ -168,11 +172,8 @@ char *find_path(char **myav, char **all_paths);
 bool is_exec(char *str);
 char *get_env_path(mysh_t *mysh);
 int get_path(mysh_t *mysh);
-//open_file.c
+// open_file.c
 void read_file(int fd, char *(*buffer), size_t size_file);
 char *open_file(char *filepath);
-//clean_str.c
-char *str_tab(char *str);
-int verif_char(char c, char *d);
-char *clean_str(char *str, char *d);
+
 #endif // !_42SH_H_
