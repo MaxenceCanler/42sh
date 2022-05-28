@@ -1,0 +1,736 @@
+make all --print-data-base --no-builtin-variables --no-builtin-rules --question
+# GNU Make 4.3
+# Built for x86_64-redhat-linux-gnu
+# Copyright (C) 1988-2020 Free Software Foundation, Inc.
+# License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+# This is free software: you are free to change and redistribute it.
+# There is NO WARRANTY, to the extent permitted by law.
+
+# Make data base, printed on Sat May 28 07:46:15 2022
+
+# Variables
+
+# environment
+GDK_BACKEND = x11
+# environment
+LC_ALL = C
+# environment
+NO_AT_BRIDGE = 1
+# environment
+SNAP_INSTANCE_KEY = 
+# environment
+VSCODE_IPC_HOOK_EXTHOST = /run/user/1000/vscode-ipc-9d978615-6620-4524-b059-28395204c152.sock
+# makefile (from 'Makefile', line 53)
+TOOLS_DIR = tools/
+# environment
+VSCODE_CWD = /home/Max/rendu/B-PSU-210-LIL-2-1-42sh-maxence.canler
+# environment
+WINDOWID = 25165827
+# environment
+GDM_LANG = en_US.utf8
+# default
+MAKE_COMMAND := make
+# environment
+GTK3_MODULES = xapp-gtk3-module
+# makefile (from 'Makefile', line 41)
+REDIRECTS_DIR = redirects/
+# makefile (from 'Makefile', line 39)
+GET_ARG = $(addprefix $(GET_ARG_DIR), $(GET_ARG_FILES))
+# automatic
+@D = $(patsubst %/,%,$(dir $@))
+# environment
+SNAP_INSTANCE_NAME = code
+# environment
+GDK_PIXBUF_MODULEDIR = /snap/code/97/usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders
+# environment
+VSCODE_HANDLES_UNCAUGHT_ERRORS = true
+# default
+.VARIABLES := 
+# makefile (from 'Makefile', line 47)
+REDIRECTS = $(addprefix $(REDIRECTS_DIR), $(REDIRECTS_FILES))
+# environment
+PWD = /home/Max/rendu/B-PSU-210-LIL-2-1-42sh-maxence.canler
+# automatic
+%D = $(patsubst %/,%,$(dir $%))
+# environment
+HOSTNAME = fedora
+# environment
+LSCOLORS = Gxfxcxdxbxegedabagacad
+# environment
+MAIL = /var/spool/mail/Max
+# makefile (from 'Makefile', line 50)
+SEPARATORS_FILES = manage_semicolon.c
+# environment
+XDG_DATA_DIRS = /home/Max/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop:/usr/share
+# environment
+OLDPWD = /home/Max/rendu
+# automatic
+^D = $(patsubst %/,%,$(dir $^))
+# environment
+VSCODE_LOG_STACK = false
+# automatic
+%F = $(notdir $%)
+# environment
+VSCODE_CODE_CACHE_PATH = /home/Max/.config/Code/CachedData/c3511e6c69bb39013c4a4b7b9566ec1ca73fc4d5
+# environment
+XDG_SESSION_PATH = /org/freedesktop/DisplayManager/Session0
+# environment
+SSH_ASKPASS = /usr/libexec/openssh/gnome-ssh-askpass
+# makefile (from 'Makefile', line 51)
+SEPARATORS = $(addprefix $(SEPARATORS_DIR), $(SEPARATORS_FILES))
+# makefile (from 'Makefile', line 87)
+INCLUDE_LOCATON = ./includes
+# environment
+LANG = C
+# environment
+XAUTHORITY = /run/lightdm/Max/xauthority
+# default
+.LOADED := 
+# default
+.INCLUDE_DIRS = /usr/include /usr/local/include /usr/include
+# makefile
+MAKEFLAGS = pqrR
+# makefile
+CURDIR := /home/Max/rendu/B-PSU-210-LIL-2-1-42sh-maxence.canler
+# environment
+VSCODE_PIPE_LOGGING = true
+# environment
+APPLICATION_INSIGHTS_NO_DIAGNOSTIC_CHANNEL = 1
+# environment
+LESSOPEN = ||/usr/bin/lesspipe.sh %s
+# makefile (from 'Makefile', line 79)
+SRCS = $(addprefix $(SRCS_DIR), $(SRCS_FILES))
+# automatic
+*D = $(patsubst %/,%,$(dir $*))
+# environment
+MFLAGS = -pqrR
+# environment
+SSH_AUTH_SOCK = /tmp/ssh-XXXXXX2tGBeJ/agent.1545
+# default
+.SHELLFLAGS := -c
+# makefile (from 'Makefile', line 22)
+HISTORY = $(addprefix $(HISTORY_DIR), $(HISTORY_FILES))
+# environment
+HISTSIZE = 50000
+# environment
+XDG_CONFIG_DIRS = /etc/xdg
+# makefile (from 'Makefile', line 57)
+SRCS_DIR = src/
+# automatic
++D = $(patsubst %/,%,$(dir $+))
+# environment
+XDG_SESSION_DESKTOP = xfce
+# makefile (from 'Makefile', line 1)
+MAKEFILE_LIST := Makefile
+# environment
+SNAP_REEXEC = 
+# automatic
+@F = $(notdir $@)
+# environment
+ZSH = /home/Max/.oh-my-zsh
+# environment
+VSCODE_VERBOSE_LOGGING = true
+# environment
+VSCODE_PID = 2792
+# makefile (from 'Makefile', line 21)
+HISTORY_FILES = manage_history.c
+# makefile (from 'Makefile', line 35)
+ 
+GET_ARG_DIR = get_arg/
+# environment
+XDG_SESSION_TYPE = x11
+# automatic
+?D = $(patsubst %/,%,$(dir $?))
+# makefile (from 'Makefile', line 31)
+PROMPT_FILES = display_prompt.c manage_prompt.c
+# environment
+SESSION_MANAGER = local/unix:@/tmp/.ICE-unix/1545,unix/unix:/tmp/.ICE-unix/1545
+# automatic
+*F = $(notdir $*)
+# environment
+CHROME_DESKTOP = code-url-handler.desktop
+# environment
+DBUS_SESSION_BUS_ADDRESS = unix:path=/run/user/1000/bus
+# automatic
+<D = $(patsubst %/,%,$(dir $<))
+# environment
+VSCODE_NLS_CONFIG = {"locale":"en-us","availableLanguages":{},"_languagePackSupport":true}
+# makefile (from 'Makefile', line 20)
+HISTORY_DIR = history/
+# default
+MAKE_HOST := x86_64-redhat-linux-gnu
+# makefile (from 'Makefile', line 81)
+OBJS = $(SRCS:.c=.o)
+# environment
+IMSETTINGS_INTEGRATE_DESKTOP = yes
+# makefile
+SHELL = /bin/sh
+# default
+MAKECMDGOALS := all
+# environment
+XMODIFIERS = @im=none
+# environment
+SHLVL = 2
+# environment
+MAKELEVEL := 0
+# default
+MAKE = $(MAKE_COMMAND)
+# environment
+SNAP_COOKIE = OmbVsKQK8R93Mk9yn0pVc2OSuY58FrQDk0oElTlZJAjT-bH7VgT9
+# environment
+IMSETTINGS_MODULE = none
+# environment
+PATH = /usr/local/bin:/usr/bin:/bin:/home/Max/bin:/usr/local/sbin:/usr/sbin:/var/lib/snapd/snap/bin
+# default
+MAKEFILES := 
+# automatic
+^F = $(notdir $^)
+# environment
+SNAP_USER_COMMON = /home/Max/snap/code/common
+# makefile (from 'Makefile', line 33)
+PROMPT = $(addprefix $(PROMPT_DIR), $(PROMPT_FILES))
+# environment
+SNAP = /snap/code/97
+# makefile (from 'Makefile', line 58)
+SRCS_FILES = $(BUILTIN) $(HISTORY) $(PIPES) $(PROMPT) $(GET_ARG) $(REDIRECTS) $(SEPARATORS) $(TOOLS) check_input_2.c check_input.c exec_bin.c exec_functions.c main.c manage_arg.c manage_input.c manage_struct.c parse_input.c path_management.c open_file.c clean_str.c
+# makefile (from 'Makefile', line 42)
+REDIRECTS_FILES = check_left_redirect_arg.c check_right_redirect_arg.c manage_redirect.c redirect_std.c reset_redir.c
+# environment
+SNAP_REVISION = 97
+# environment
+SNAP_REAL_HOME = /home/Max
+# environment
+VSCODE_LOG_NATIVE = false
+# automatic
+?F = $(notdir $?)
+# makefile (from 'Makefile', line 83)
+NAME = 42sh
+# makefile (from 'Makefile', line 30)
+PROMPT_DIR = prompt/
+# environment
+XDG_SEAT = seat0
+# makefile (from 'Makefile', line 25)
+PIPES_FILES = manage_pipe_arg.c manage_pipe.c reset_pipe.c
+# environment
+XDG_CURRENT_DESKTOP = XFCE
+# environment
+LS_COLORS = rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=01;37;41:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=01;36:*.au=01;36:*.flac=01;36:*.m4a=01;36:*.mid=01;36:*.midi=01;36:*.mka=01;36:*.mp3=01;36:*.mpc=01;36:*.ogg=01;36:*.ra=01;36:*.wav=01;36:*.oga=01;36:*.opus=01;36:*.spx=01;36:*.xspf=01;36:
+# automatic
++F = $(notdir $+)
+# environment
+XDG_SEAT_PATH = /org/freedesktop/DisplayManager/Seat0
+# environment
+LESS = -R
+# environment
+DESKTOP_SESSION = xfce
+# environment
+ORIGINAL_XDG_CURRENT_DESKTOP = XFCE
+# 'override' directive
+GNUMAKEFLAGS := 
+# environment
+LOGNAME = Max
+# environment
+SNAP_ARCH = amd64
+# environment
+XDG_VTNR = 1
+# makefile
+.DEFAULT_GOAL := all
+# environment
+HISTCONTROL = ignoredups
+# environment
+EDITOR = /usr/bin/nano
+# environment
+DISPLAY = :0.0
+# environment
+USER = Max
+# default
+MAKE_VERSION := 4.3
+# makefile (from 'Makefile', line 89)
+LIB_FLAGS = -L$(LIB_LOCATION) -lmy
+# environment
+DISABLE_WAYLAND = 1
+# environment
+SNAP_DATA = /var/snap/code/97
+# environment
+SNAP_CONTEXT = OmbVsKQK8R93Mk9yn0pVc2OSuY58FrQDk0oElTlZJAjT-bH7VgT9
+# makefile (from 'Makefile', line 55)
+TOOLS = $(addprefix $(TOOLS_DIR), $(TOOLS_FILES))
+# environment
+which_declare = typeset -f
+# makefile (from 'Makefile', line 9)
+BUILTIN_FILES = env_tools.c get_env.c my_cd.c my_echo.c my_env.c my_exit.c my_pwd.c my_setenv.c my_unsetenv.c
+# environment
+SSH_AGENT_PID = 1732
+# environment
+PAGER = less
+# environment
+_ = /usr/bin/make
+# environment
+XDG_RUNTIME_DIR = /run/user/1000
+# makefile (from 'Makefile', line 93)
+CFLAGS = -I $(INCLUDE_LOCATON) -I $(LIB_LOCATION)/includes
+# environment
+COLORTERM = truecolor
+# environment
+GDK_PIXBUF_MODULE_FILE = /home/Max/snap/code/common/.cache/gdk-pixbuf-loaders.cache
+# makefile (from 'Makefile', line 54)
+TOOLS_FILES = my_str_to_word_array.c
+# environment
+XDG_SESSION_CLASS = user
+# environment
+VSCODE_AMD_ENTRYPOINT = vs/workbench/api/node/extensionHostProcess
+# makefile (from 'Makefile', line 85)
+LIB_LOCATION = ./lib/my
+# environment
+HOME = /home/Max
+# environment
+QT_IM_MODULE = xim
+# makefile (from 'Makefile', line 8)
+BUILTIN_DIR = builtins/
+# environment
+ELECTRON_RUN_AS_NODE = 1
+# environment
+VSCODE_IPC_HOOK = /run/user/1000/vscode-d33f5638-1.67.2-main.sock
+# environment
+TERM = xterm-256color
+# environment
+SNAP_NAME = code
+# environment
+GSETTINGS_SCHEMA_DIR = /snap/code/97/usr/share/glib-2.0/schemas
+# environment
+XDG_SESSION_ID = 2
+# default
+.RECIPEPREFIX := 
+# automatic
+<F = $(notdir $<)
+# environment
+SNAP_VERSION = c3511e6c
+# default
+SUFFIXES := 
+# makefile (from 'Makefile', line 28)
+PIPES = $(addprefix $(PIPES_DIR), $(PIPES_FILES))
+# makefile (from 'Makefile', line 24)
+PIPES_DIR = pipes/
+# environment
+VSCODE_CLI = 1
+# environment
+ELECTRON_NO_ATTACH_CONSOLE = 1
+# makefile (from 'Makefile', line 91)
+DEBUG_FLAGS = -Wall -Wextra -g
+# environment
+VTE_VERSION = 6402
+# environment
+SNAP_COMMON = /var/snap/code/common
+# environment
+XDG_GREETER_DATA_DIR = /var/lib/lightdm-data/Max
+# default
+.FEATURES := target-specific order-only second-expansion else-if shortest-stem undefine oneshell nocomment grouped-target extra-prereqs archives jobserver output-sync check-symlink guile load
+# makefile (from 'Makefile', line 36)
+GET_ARG_FILES = clean_buffer.c get_myac.c get_myav.c
+# makefile (from 'Makefile', line 18)
+BUILTIN = $(addprefix $(BUILTIN_DIR), $(BUILTIN_FILES))
+# environment
+SNAP_USER_DATA = /home/Max/snap/code/97
+# environment
+XDG_MENU_PREFIX = xfce-
+# makefile (from 'Makefile', line 49)
+SEPARATORS_DIR = separators/
+# environment
+GDMSESSION = xfce
+# environment
+SNAP_LIBRARY_PATH = /var/lib/snapd/lib/gl:/var/lib/snapd/lib/gl32:/var/lib/snapd/void
+# variable set hash-table stats:
+# Load=164/1024=16%, Rehash=0, Collisions=27/228=12%
+
+# Pattern-specific Variable Values
+
+# No pattern-specific variable values.
+
+# Directories
+
+# . (device 66311, inode 1839090): 9 files, no impossibilities.
+
+# 9 files, no impossibilities in 1 directories.
+
+# Implicit Rules
+
+# No implicit rules.
+
+# Files
+
+# Not a target:
+src/redirects/reset_redir.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+make_lib_debug:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+ 
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 109):
+				make debug -C $(LIB_LOCATION)
+
+# Not a target:
+src/builtins/get_env.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_setenv.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+42sh: src/builtins/env_tools.o src/builtins/get_env.o src/builtins/my_cd.o src/builtins/my_echo.o src/builtins/my_env.o src/builtins/my_exit.o src/builtins/my_pwd.o src/builtins/my_setenv.o src/builtins/my_unsetenv.o src/history/manage_history.o src/pipes/manage_pipe_arg.o src/pipes/manage_pipe.o src/pipes/reset_pipe.o src/prompt/display_prompt.o src/prompt/manage_prompt.o src/get_arg/clean_buffer.o src/get_arg/get_myac.o src/get_arg/get_myav.o src/redirects/check_left_redirect_arg.o src/redirects/check_right_redirect_arg.o src/redirects/manage_redirect.o src/redirects/redirect_std.o src/redirects/reset_redir.o src/separators/manage_semicolon.o src/tools/my_str_to_word_array.o src/check_input_2.o src/check_input.o src/exec_bin.o src/exec_functions.o src/main.o src/manage_arg.o src/manage_input.o src/manage_struct.o src/parse_input.o src/path_management.o src/open_file.o src/clean_str.o
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 98):
+			gcc -o $(NAME) $(OBJS) $(CFLAGS) $(LIB_FLAGS)
+
+# Not a target:
+src/tools/my_str_to_word_array.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/env_tools.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/get_arg/get_myac.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/check_input.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_exit.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/prompt/display_prompt.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+debug: make_lib
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 101):
+		gcc -o $(NAME) $(SRCS) $(CFLAGS) $(LIB_FLAGS) $(DEBUG_FLAGS)
+
+# Not a target:
+Makefile:
+#  Implicit rule search has been done.
+#  Last modified 2022-05-27 11:18:28.061999531
+#  File has been updated.
+#  Successfully updated.
+
+# Not a target:
+src/get_arg/get_myav.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/pipes/manage_pipe_arg.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+mr_clean:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 120):
+			find . -type f -name "#*#" -delete -print
+			find . -type f -name "*~" -delete -print
+			find . -type f -name "*.tmp" -delete -print
+			find . -type f -name "vgcore.*" -delete -print
+
+clean:
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 126):
+		rm -f $(OBJS)
+
+# Not a target:
+src/builtins/my_cd.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_env.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/pipes/manage_pipe.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+re: fclean all
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+
+# Not a target:
+src/manage_input.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/history/manage_history.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/redirects/redirect_std.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/redirects/manage_redirect.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/prompt/manage_prompt.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/clean_str.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/main.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_pwd.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/open_file.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+.DEFAULT:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/check_input_2.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/pipes/reset_pipe.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+all: make_lib 42sh
+#  Phony target (prerequisite of .PHONY).
+#  Command line target.
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has been updated.
+#  Needs to be updated (-q is set).
+# variable set hash-table stats:
+# Load=0/32=0%, Rehash=0, Collisions=0/4=0%
+
+fclean: clean
+#  Phony target (prerequisite of .PHONY).
+#  Implicit rule search has not been done.
+#  File does not exist.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 129):
+		rm -f $(NAME)
+
+run:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 115):
+		clear &&	\
+		make debug &&	\
+		valgrind --leak-check=full --show-leak-kinds=all ./$(NAME)
+
+# Not a target:
+src/parse_input.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/get_arg/clean_buffer.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/manage_struct.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/manage_arg.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/redirects/check_right_redirect_arg.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/exec_functions.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/exec_bin.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_echo.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/redirects/check_left_redirect_arg.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+undo_lib:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+#  recipe to execute (from 'Makefile', line 112):
+			make undo -C $(LIB_LOCATION)
+
+# Not a target:
+src/separators/manage_semicolon.o:
+#  Implicit rule search has not been done.
+ 
+#  Modification time never checked.
+#  File has not been updated.
+
+undo: undo_lib fclean
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+make_lib:
+#  Implicit rule search has not been done.
+#  Implicit/static pattern stem: ''
+#  File does not exist.
+#  File has been updated.
+#  Needs to be updated (-q is set).
+# automatic
+# @ := make_lib
+# automatic
+# * := 
+# automatic
+# < := 
+# automatic
+# + := 
+# automatic
+# % := 
+# automatic
+# ^ := 
+# automatic
+# ? := 
+# automatic
+# | := 
+# variable set hash-table stats:
+# Load=8/32=25%, Rehash=0, Collisions=1/12=8%
+#  recipe to execute (from 'Makefile', line 106):
+			make -C $(LIB_LOCATION)
+
+# Not a target:
+src/path_management.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+src/builtins/my_unsetenv.o:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# Not a target:
+.SUFFIXES:
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+.PHONY: all clean fclean re
+#  Implicit rule search has not been done.
+#  Modification time never checked.
+#  File has not been updated.
+
+# files hash-table stats:
+# Load=53/1024=5%, Rehash=0, Collisions=2/118=2%
+# VPATH Search Paths
+
+# No 'vpath' search paths.
+
+# No general ('VPATH' variable) search path.
+
+# strcache buffers: 1 (0) / strings = 63 / storage = 1087 B / avg = 17 B
+# current buf: size = 8162 B / used = 1087 B / count = 63 / avg = 17 B
+
+# strcache performance: lookups = 94 / hit rate = 32%
+# hash-table stats:
+# Load=63/8192=1%, Rehash=0, Collisions=0/94=0%
+# Finished Make data base on Sat May 28 07:46:15 2022
+
+ 

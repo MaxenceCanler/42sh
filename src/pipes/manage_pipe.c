@@ -38,18 +38,22 @@ int manage_middle_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
         dup2(mysh->fd2[1], 1);
         check_input_commands(mysh, buffer, true);
     }
+    close(mysh->fd1[0]);
+    close(mysh->fd1[1]);
+    mysh->fd1[0] = mysh->fd2[0];
+    mysh->fd1[1] = mysh->fd2[1];
     return 0;
 }
 
 int manage_out_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
 {
     pipe(mysh->fd2);
-    pid = fork();
-    if (pid < 0) {
+    mysh->pid = fork();
+    if (mysh->pid < 0) {
         perror("fork");
         return ERROR_CODE;
     }
-    if (pid == 0) {
+    if (mysh->pid == 0) {
         close(mysh->fd1[1]);
         dup2(mysh->fd1[0], 0);
         check_input_commands(mysh, buffer, true);
@@ -57,6 +61,7 @@ int manage_out_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid)
     close(mysh->fd1[0]);
     close(mysh->fd1[1]);
     waitpid(mysh->pid, &mysh->status, 0);
+    return 0;
 }
 
 int do_pipe(mysh_t *mysh, int fd[], char *buffer, int pos)
