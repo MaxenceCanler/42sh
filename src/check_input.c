@@ -24,18 +24,26 @@ int check_input_commands(mysh_t *mysh, char *tmp, bool child)
 
 int check_input_pipe(mysh_t *mysh, char *tmp)
 {
-    if (my_str_have(tmp, "|")) {
+    if (my_str_have(tmp, "|"))
         return setup_pipe(mysh, tmp);
-    } else
+    else
         return check_input_commands(mysh, tmp, false);
 }
+
+// int check_input_logical_op(mysh_t *mysh, char *tmp)
+// {
+//     if (my_str_have(tmp, "&&") || my_str_have(tmp, "||"))
+//         return setup_logical_op(mysh, tmp);
+//     else
+//         return check_input_pipe(mysh, tmp);
+// }
 
 int check_input_semicolon(mysh_t *mysh, char *buffer)
 {
     if (my_str_have(buffer, ";"))
         return setup_semicolon(mysh, buffer);
     else
-        return check_input_pipe(mysh, buffer);
+        return check_input_pipe(mysh, buffer); //input_logical_op
 }
 
 int check_optional_input(mysh_t *mysh, char *buffer)

@@ -27,9 +27,7 @@ int check_rr_next_index(mysh_t *mysh, int index)
         return mysh->result = my_error_return(REDIR_MISSING);
     if (mysh->myac > index + 2)
         return check_rr_next_next_index(mysh, index);
-    if (right_redirect(mysh, index) == 84)
-        return 84;
-    return 0;
+    return right_redirect(mysh, index);
 }
 
 static int check_rr_index_sub(mysh_t *mysh, int index)

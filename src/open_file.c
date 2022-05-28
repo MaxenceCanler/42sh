@@ -31,7 +31,7 @@ void read_file(int fd, char *(*buffer), size_t size_file)
 
     close(fd);
     if (result_read == -1)
-        exit(my_error_return(READ_FAIL));
+        my_putstr_error(READ_FAIL);
     else if (result_read == 0)
-        exit(my_error_return(READ_EMPTY));
+        my_putstr_error(READ_EMPTY);
 }
