@@ -14,7 +14,6 @@ typedef struct mysh_s {
     int myac;
     char **myav;
     char **myenv;
-    char *rescue_history_loc;
     int result;
     bool input;
     int fd1[2];

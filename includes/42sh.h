@@ -68,25 +68,16 @@ int get_myac(char *buffer);
 // get_myav.c
 char **get_myav(char *input, int myac);
 
-// history/
-// manage_history.c
-char *get_history_path(mysh_t *mysh);
-char *get_history(mysh_t *mysh);
-void read_history(int fd, char *(*buffer), unsigned int size_file);
-int save_command(mysh_t *mysh, char *command);
-
 // pipes/
 // manage_pipe_arg.c
 char *get_pipe_arg(char *buffer, int *i);
 int get_pipe_pos(char *buffer, bool first);
 int setup_pipe(mysh_t *mysh, char *buffer);
 // manage_pipe.c
-int manage_in_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid);
-int manage_middle_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid);
-int manage_out_pipe(mysh_t *mysh, char *buffer, int fd[], pid_t pid);
-int do_pipe(mysh_t *mysh, int fd[], char *buffer, int pos);
-// reset_pipe.c
-int reset_pipe(int fd[], pid_t pid, int pos);
+int manage_in_pipe(mysh_t *mysh, char *buffer, pid_t pid);
+int manage_middle_pipe(mysh_t *mysh, char *buffer, pid_t pid);
+int manage_out_pipe(mysh_t *mysh, char *buffer);
+int do_pipe(mysh_t *mysh, char *buffer, int pos);
 
 // prompt/
 // display_prompt.c

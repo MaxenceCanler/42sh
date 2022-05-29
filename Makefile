@@ -17,14 +17,9 @@ BUILTIN_FILES	=	env_tools.c		\
 					my_unsetenv.c
 BUILTIN			=	$(addprefix $(BUILTIN_DIR), $(BUILTIN_FILES))
 
-HISTORY_DIR		=	history/
-HISTORY_FILES	=	manage_history.c
-HISTORY			=	$(addprefix $(HISTORY_DIR), $(HISTORY_FILES))
-
 PIPES_DIR		=	pipes/
-PIPES_FILES		=	manage_pipe_arg.c		\
-					manage_pipe.c			\
-					reset_pipe.c
+PIPES_FILES		=	manage_pipe_arg.c	\
+					manage_pipe.c
 PIPES			=	$(addprefix $(PIPES_DIR), $(PIPES_FILES))
 
 PROMPT_DIR		=	prompt/
@@ -33,8 +28,8 @@ PROMPT_FILES	=	display_prompt.c	\
 PROMPT			=	$(addprefix $(PROMPT_DIR), $(PROMPT_FILES))
 
 GET_ARG_DIR		=	get_arg/
-GET_ARG_FILES	=	clean_buffer.c		\
-					get_myac.c			\
+GET_ARG_FILES	=	clean_buffer.c	\
+					get_myac.c		\
 					get_myav.c
 GET_ARG			=	$(addprefix $(GET_ARG_DIR), $(GET_ARG_FILES))
 
@@ -56,24 +51,23 @@ TOOLS_FILES	=	my_str_to_word_array.c	\
 TOOLS		=	$(addprefix $(TOOLS_DIR), $(TOOLS_FILES))
 
 SRCS_DIR	=	src/
-SRCS_FILES	=	$(BUILTIN)					\
-				$(HISTORY)					\
-				$(PIPES)					\
-				$(PROMPT)					\
-				$(GET_ARG)					\
-				$(REDIRECTS)				\
-				$(SEPARATORS)				\
-				$(TOOLS)					\
-				check_input_2.c				\
-				check_input.c				\
-				exec_bin.c					\
-				exec_functions.c			\
-				main.c						\
-				manage_arg.c				\
-				manage_input.c				\
-				manage_struct.c				\
-				parse_input.c				\
-				path_management.c			\
+SRCS_FILES	=	$(BUILTIN)			\
+				$(PIPES)			\
+				$(PROMPT)			\
+				$(GET_ARG)			\
+				$(REDIRECTS)		\
+				$(SEPARATORS)		\
+				$(TOOLS)			\
+				check_input_2.c		\
+				check_input.c		\
+				exec_bin.c			\
+				exec_functions.c	\
+				main.c				\
+				manage_arg.c		\
+				manage_input.c		\
+				manage_struct.c		\
+				parse_input.c		\
+				path_management.c	\
 				open_file.c
 SRCS		=	$(addprefix $(SRCS_DIR), $(SRCS_FILES))
 
@@ -87,7 +81,7 @@ INCLUDE_LOCATON	=	./includes
 
 LIB_FLAGS	=	-L$(LIB_LOCATION) -lmy
 
-DEBUG_FLAGS	=	-Wall -Wextra -g
+DEBUG_FLAGS	=	-W -Wall -Wextra -g
 
 CFLAGS	=	-I $(INCLUDE_LOCATON) -I $(LIB_LOCATION)/includes
 

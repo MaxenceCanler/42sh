@@ -75,10 +75,6 @@ int sub_process(mysh_t *mysh)
     } else {
         exec_bin(mysh);
     }
-    // if (errno == 8) {
-    //     write(1, mysh->myav[0], my_strlen(mysh->myav[0]));
-    //     my_putstr_error(WRONG_ARCH);
-    // }
     check_segfault(mysh, status);
     return 0;
 }

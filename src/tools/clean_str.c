@@ -33,7 +33,6 @@ char *clean_str(char *str, char *d)
     int next;
     int v = 0;
     char *dest;
-
     str = str_tab(str);
     dest = malloc(sizeof(char) * (my_strlen(str) + 1));
     for (int i = 0; str[i]; i++) {

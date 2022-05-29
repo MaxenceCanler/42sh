@@ -41,7 +41,6 @@ int get_pipe_pos(char *buffer, bool first)
 
 int setup_pipe(mysh_t *mysh, char *buffer)
 {
-    int fd[2];
     char *sub_buffer = NULL;
     bool first = true;
     int pos = 0;
@@ -54,7 +53,7 @@ int setup_pipe(mysh_t *mysh, char *buffer)
         i = 1;
         pos = get_pipe_pos(buffer, first);
         first = false;
-        do_pipe(mysh, fd, sub_buffer, pos);
+        do_pipe(mysh, sub_buffer, pos);
         free(sub_buffer);
     }
     return 0;
