@@ -81,10 +81,8 @@ int do_pipe(mysh_t *mysh, char *buffer, int pos);
 
 // prompt/
 // display_prompt.c
-void display_branch(void);
 void display_prompt(char *user, char *hostname, char *short_loc, int result);
 // manage_prompt.c
-char *get_branch(void);
 char *get_loc(mysh_t *mysh);
 void manage_prompt(mysh_t *mysh);
 

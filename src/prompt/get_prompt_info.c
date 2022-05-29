@@ -7,28 +7,6 @@
 
 #include "42sh.h"
 
-char *get_branch(void)
-{
-    char *str = open_file(".git/HEAD");
-    char *branch = NULL;
-    int len = 0;
-    int j = 0;
-    int i = 0;
-
-    str[my_strlen(str) - 1] = 0;
-    for (i = 16; str[i]; i++, len++);
-    branch = malloc(sizeof(char) * (len + 1));
-    if (!branch) {
-        free(str);
-        return "???";
-    }
-    for (i = 16; str[i]; i++, j++)
-        branch[j] = str[i];
-    branch[j] = str[i];
-    free(str);
-    return branch;
-}
-
 char *get_loc(mysh_t *mysh)
 {
     char *location = get_env("PWD", mysh->myenv);
