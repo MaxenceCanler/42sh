@@ -45,11 +45,6 @@ SEPARATORS_DIR		=	separators/
 SEPARATORS_FILES	=	manage_semicolon.c
 SEPARATORS			=	$(addprefix $(SEPARATORS_DIR), $(SEPARATORS_FILES))
 
-TOOLS_DIR	=	tools/
-TOOLS_FILES	=	my_str_to_word_array.c	\
-				clean_str.c
-TOOLS		=	$(addprefix $(TOOLS_DIR), $(TOOLS_FILES))
-
 SRCS_DIR	=	src/
 SRCS_FILES	=	$(BUILTIN)			\
 				$(PIPES)			\

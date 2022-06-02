@@ -5,7 +5,7 @@
 ** open_file.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *open_file(char *filepath)
 {

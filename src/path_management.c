@@ -5,7 +5,7 @@
 ** path_management.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *find_path(char **myav, char **all_paths)
 {

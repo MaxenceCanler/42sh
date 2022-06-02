@@ -5,7 +5,7 @@
 ** manage_left_redirect.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int check_lr_next_next_index(mysh_t *mysh, int index)
 {

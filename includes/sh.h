@@ -111,18 +111,6 @@ void reset_redir(mysh_t *mysh);
 int setup_semicolon(mysh_t *mysh, char *buffer);
 int do_semicolon(mysh_t *mysh, char *buffer, int *act_nb_semicolon);
 
-// tools/
-// clean_str.c
-char *str_tab(char *str);
-int verif_char(char c, char *d);
-char *clean_str(char *str, char *d);
-// my_str_to_word_array.c
-int delimiter(char *d, char c);
-void world_fill(char *dest, char *str, char *d, int i);
-int count_word(char *str, char *d);
-int len_word(char *str, char *d, int i);
-char **str_to_word_array(char *src, char *d);
-
 // check_input_2.c
 bool not_managed(char *str);
 bool check_void_input(char *buffer);

@@ -5,7 +5,7 @@
 ** parse_input.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *build_sub_buffer(char *buffer, int *i, char limit)
 {

@@ -5,7 +5,7 @@
 ** manage_pipe.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int manage_in_pipe(mysh_t *mysh, char *buffer, pid_t pid)
 {

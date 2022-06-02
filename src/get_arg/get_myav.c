@@ -5,7 +5,7 @@
 ** get_myav.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 static void get_myav_sub(char *buffer, char **myav, int *i, int *k)
 {

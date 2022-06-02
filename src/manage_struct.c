@@ -5,7 +5,7 @@
 ** manage_struct.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char **create_env(void)
 {

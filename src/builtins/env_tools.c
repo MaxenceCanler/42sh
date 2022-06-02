@@ -5,7 +5,7 @@
 ** env_tools.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *assemble_line(char *var_name, char *new_value)
 {

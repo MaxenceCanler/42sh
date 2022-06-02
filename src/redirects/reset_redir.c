@@ -5,7 +5,7 @@
 ** reset_process.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 void reset_redir(mysh_t *mysh)
 {

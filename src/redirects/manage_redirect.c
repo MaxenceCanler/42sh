@@ -5,7 +5,7 @@
 ** manage_redirect.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int left_redirect(mysh_t *mysh, int index)
 {

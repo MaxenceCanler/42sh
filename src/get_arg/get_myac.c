@@ -5,7 +5,7 @@
 ** get_myac.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 static void get_myac_double_quotes(char *buffer, int *i, int *myac)
 {
@@ -14,6 +14,11 @@ static void get_myac_double_quotes(char *buffer, int *i, int *myac)
         for (int count = 0; buffer[*i] && count < 2; (*i)++)
             (buffer[*i] == '"') ? count++ : 0;
     }
+}
+
+static void get_myac_sub(char *buffer, int *i)
+{
+    for (; buffer[(*i)] && buffer[(*i)] != ' '; (*i)++);
 }
 
 // Count number of arguments from a given cleaned string.
@@ -25,7 +30,7 @@ int get_myac(char *buffer)
     while (buffer[i]) {
         get_myac_double_quotes(buffer, &i, &myac);
         if (buffer[i] != ' ') {
-            for (; buffer[i] && buffer[i] != ' '; i++);
+            get_myac_sub(buffer, &i);
             myac++;
         }
         if (buffer[i] == ' ')

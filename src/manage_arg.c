@@ -5,7 +5,7 @@
 ** manage_arg.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *rm_str_start(char *str, int start)
 {

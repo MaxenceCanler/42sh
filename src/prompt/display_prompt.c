@@ -5,7 +5,7 @@
 ** display_prompt.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 void display_prompt(char *user, char *hostname, char *short_loc, int result)
 {

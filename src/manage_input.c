@@ -5,7 +5,7 @@
 ** manage_input.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 void manage_ctrl_c(int sig)
 {

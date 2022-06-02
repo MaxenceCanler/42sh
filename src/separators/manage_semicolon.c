@@ -5,7 +5,7 @@
 ** manage_semicolon.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int setup_semicolon(mysh_t *mysh, char *buffer)
 {
@@ -22,7 +22,7 @@ int setup_semicolon(mysh_t *mysh, char *buffer)
             return 1;
         }
     }
-    (tmp) ? free(tmp): 0;
+    (tmp) ? free(tmp) : 0;
     return SUCCESS_CODE;
 }
 

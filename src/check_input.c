@@ -5,7 +5,7 @@
 ** check_input.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int check_input_commands(mysh_t *mysh, char *tmp, bool child)
 {

@@ -5,7 +5,7 @@
 ** get_env.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *get_env(char *to_find, char **myenv)
 {

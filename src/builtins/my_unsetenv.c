@@ -5,7 +5,7 @@
 ** my_unsetenv.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 bool check_my_unsetenv_arg(mysh_t *mysh)
 {

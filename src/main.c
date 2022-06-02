@@ -5,7 +5,7 @@
 ** main.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int main(int ac, char **av, char **env)
 {

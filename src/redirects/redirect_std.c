@@ -5,7 +5,7 @@
 ** redirect_std.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int redirect_input(mysh_t *mysh, char *filepath)
 {

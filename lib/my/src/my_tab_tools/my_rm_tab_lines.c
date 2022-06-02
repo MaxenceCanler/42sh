@@ -7,6 +7,11 @@
 
 #include "my.h"
 
+static void my_rm_tab_lines_sub(int i, int *k, char **tab, int nb_lines)
+{
+    for ((*k) = i; tab[(*k)] && (*k) < (i + nb_lines); (*k)++);
+}
+
 char **my_rm_tab_lines(char **tab, int index, int nb_lines)
 {
     char **tmp = NULL;
@@ -18,7 +23,7 @@ char **my_rm_tab_lines(char **tab, int index, int nb_lines)
     tmp = malloc(sizeof(char *) * ((my_height_double_tab(tab) + 1)));
     for (int i = 0; tab[i]; i++) {
         if (i == index) {
-            for (k = i; tab[k] && k < (i + nb_lines); k++);
+            my_rm_tab_lines_sub(i, &k, tab, nb_lines);
             i = k - 1;
         } else {
             tmp[j] = my_strdup(tab[i]);

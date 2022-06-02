@@ -5,7 +5,7 @@
 ** clean_buffer.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 static int clean_buffer_char(char *buffer, char *tmp, int *i, int *j)
 {
@@ -62,6 +62,11 @@ char *clean_buffer(char *buffer)
     return tmp;
 }
 
+static void clean_op_sub(char *str, int *i, char op)
+{
+    for (; str[(*i)] == op || str[(*i)] == ' ' || str[(*i)] == '\t'; (*i)++);
+}
+
 char *clean_op(char *str, char op)
 {
     char *tmp = NULL;
@@ -72,7 +77,7 @@ char *clean_op(char *str, char op)
     for (int i = 0; str[i]; i++, j++) {
         tmp[j] = str[i];
         if (str[i] == op) {
-            for (; str[i] == op || str[i] == ' ' || str[i] == '\t'; i++);
+            clean_op_sub(str, &i, op);
             i--;
         }
     }

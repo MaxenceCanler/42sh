@@ -5,7 +5,7 @@
 ** my_pwd.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 void my_pwd(mysh_t *mysh)
 {

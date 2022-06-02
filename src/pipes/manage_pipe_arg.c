@@ -5,7 +5,7 @@
 ** manage_pipe_arg.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 char *get_pipe_arg(char *buffer, int *i)
 {

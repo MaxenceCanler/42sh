@@ -5,7 +5,7 @@
 ** my_cd.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int error_cd(char *location)
 {
@@ -90,8 +90,7 @@ void my_cd_home(mysh_t *mysh)
     if (home) {
         if ((home_loc = my_malloc_str(my_strlen(home) + 2)) == NULL)
             exit(mysh->result = ERROR_CODE);
-        my_strcpy(home_loc, "/");
-        my_strcat(home_loc, home);
+        my_strcpy(home_loc, home);
         (home) ? free(home) : 0;
         if (chdir(home_loc) == -1) {
             mysh->result = error_cd(home_loc);

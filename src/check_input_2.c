@@ -5,7 +5,7 @@
 ** check_input_2.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 bool not_managed(char *str)
 {

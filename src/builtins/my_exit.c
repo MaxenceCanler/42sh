@@ -5,7 +5,7 @@
 ** my_exit.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int my_exit(mysh_t *mysh)
 {

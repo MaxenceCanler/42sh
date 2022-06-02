@@ -5,7 +5,7 @@
 ** exec_functions.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 bool managed_function(char *exec)
 {

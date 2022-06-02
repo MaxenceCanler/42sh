@@ -5,7 +5,7 @@
 ** env.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 void my_env(mysh_t *mysh)
 {

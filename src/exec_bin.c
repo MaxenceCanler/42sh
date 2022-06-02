@@ -5,7 +5,7 @@
 ** exec_bin.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 int error_bin_access(char *exe, char *name)
 {

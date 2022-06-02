@@ -5,7 +5,7 @@
 ** my_setenv.c for 42sh
 */
 
-#include "42sh.h"
+#include "sh.h"
 
 bool check_my_setenv_arg(mysh_t *mysh)
 {
