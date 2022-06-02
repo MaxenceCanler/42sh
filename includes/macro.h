@@ -33,6 +33,8 @@
     // setenv errors
     #define SETENV_TOO_MANY_ARG "setenv: Too many arguments.\n"
     #define SETENV_NO_LET "setenv: Variable name must begin with a letter.\n"
+    #define SETENV_NO_ALPHANUM_1 "setenv: Variable name must contain "
+    #define SETENV_NO_ALPHANUM_2 "alphanumeric characters.\n"
 
     // redirects errors
     #define REDIR_AMBIGUOUS "Ambiguous output redirect.\n"

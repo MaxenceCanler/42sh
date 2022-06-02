@@ -54,6 +54,7 @@ void my_putstr(char const *str);
 // src/my_str_is
 
 int my_str_isalpha(char const *str);
+int my_str_isalphanum(char const *str);
 int my_str_islower(char const *str);
 int my_str_isnum(char const *str);
 int my_str_isprintable(char const *str);

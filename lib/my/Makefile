@@ -30,6 +30,7 @@ PUT			=	$(addprefix $(PUT_DIR), $(PUT_FILES))
 
 STR_IS_DIR		=	my_str_is/
 STR_IS_FILES	=	my_str_isalpha.c		\
+					my_str_isalphanum.c		\
 					my_str_islower.c		\
 					my_str_isnum.c			\
 					my_str_isprintable.c	\

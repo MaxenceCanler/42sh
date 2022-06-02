@@ -21,6 +21,11 @@ bool check_my_setenv_arg(mysh_t *mysh)
         mysh->result = my_error_return(SETENV_NO_LET);
         return false;
     }
+    if (!my_str_isalphanum(mysh->myav[1])) {
+        my_putstr_error(SETENV_NO_ALPHANUM_1);
+        mysh->result = my_error_return(SETENV_NO_ALPHANUM_2);
+        return false;
+    }
     return true;
 }
 
